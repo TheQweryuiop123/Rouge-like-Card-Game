@@ -1,3 +1,4 @@
+[![Static Badge](https://img.shields.io/badge/Godot%20Engine-4.3-blue?style=plastic&logo=godotengine)](https://godotengine.org/)
 # My Game (Title pending)
 A roguelike deckbuilder project made in Godot. Still being developed
 
