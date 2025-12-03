@@ -15,8 +15,8 @@ func apply_effects(targets: Array[Node], secondary_targets: Array[Node]) -> void
 func upgrade_card(upgrade_type: UpgradeType) -> void:
 	match upgrade_type:
 		UpgradeType.ALPHA:
-			damage = 6
-			block = 6
+			damage = 7
+			block = 5
 			tooltip_text = "[center]Deal [color=red]7[/color] damage and gain [color=blue] 7[/color] block. [/center]"
 			is_upgraded = true
 			is_alpha_upgraded = true
