@@ -1,5 +1,5 @@
 # My Game (Title pending)
-A roguelike deckbuilder project made in Godot.
+A roguelike deckbuilder project made in Godot. Still being developed
 
 ### Credits
 - [Ben from Heartbeast](https://www.youtube.com/@uheartbeast)
