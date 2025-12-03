@@ -1,0 +1,95 @@
+[gd_scene load_steps=7 format=3 uid="uid://p1sg1ycl1sd0"]
+
+[ext_resource type="Theme" uid="uid://b346b0h5nqi7y" path="res://main_theme.tres" id="1_uabi2"]
+[ext_resource type="StyleBox" uid="uid://b5tfj05i262jk" path="res://Scenes/card-ui/card_base_stylebox.tres" id="2_3hv0n"]
+[ext_resource type="Script" uid="uid://b6y6rvdk2c8ne" path="res://Scenes/ui/card_visuals.gd" id="2_b3fox"]
+[ext_resource type="Texture2D" uid="uid://c6rme2o6dyaoj" path="res://art/tile_0104.png" id="3_b3fox"]
+[ext_resource type="Resource" uid="uid://c8pxh3n11inej" path="res://characters/warrior/cards/warrior_slash.tres" id="3_q4ksc"]
+[ext_resource type="Texture2D" uid="uid://b2yvl26e3njyd" path="res://art/rarity.png" id="4_q4ksc"]
+
+[node name="CardVisuals" type="Control"]
+custom_minimum_size = Vector2(25, 30)
+layout_mode = 3
+anchors_preset = 0
+theme = ExtResource("1_uabi2")
+script = ExtResource("2_b3fox")
+card = ExtResource("3_q4ksc")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("2_3hv0n")
+
+[node name="Cost" type="Label" parent="."]
+layout_mode = 0
+offset_right = 10.0
+offset_bottom = 10.0
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Capacity" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 4.5
+offset_top = 21.0
+offset_right = 14.5
+offset_bottom = 31.0
+grow_horizontal = 2
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -1.5
+offset_top = 1.0
+offset_right = 5.5
+offset_bottom = 9.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 6
+text = "+"
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_b3fox")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Rarity" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -7.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = 7.0
+grow_horizontal = 0
+texture = ExtResource("4_q4ksc")
+expand_mode = 1
+stretch_mode = 5

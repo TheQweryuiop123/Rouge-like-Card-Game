@@ -1,0 +1,36 @@
+[gd_scene load_steps=7 format=3 uid="uid://bji1s3he5vr5b"]
+
+[ext_resource type="Script" uid="uid://dqva2tbvdipic" path="res://Scenes/enemy/enemy.gd" id="1_is6lh"]
+[ext_resource type="Texture2D" uid="uid://da0tusj6pmi5f" path="res://art/tile_0110.png" id="1_swltt"]
+[ext_resource type="Texture2D" uid="uid://s4r3uuemssf1" path="res://art/arrow.png" id="2_7xxa4"]
+[ext_resource type="PackedScene" uid="uid://cvjy7g88w7v2w" path="res://Scenes/ui/stats_ui.tscn" id="3_fwmcv"]
+[ext_resource type="PackedScene" uid="uid://c0sssp768fna7" path="res://Scenes/ui/intent_ui.tscn" id="5_y8yvo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g1sps"]
+
+[node name="Enemy" type="Area2D" groups=["enemies"]]
+collision_layer = 4
+script = ExtResource("1_is6lh")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_swltt")
+
+[node name="Arrow" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(16, 0)
+rotation = -1.5708
+texture = ExtResource("2_7xxa4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_g1sps")
+
+[node name="StatsUI" parent="." instance=ExtResource("3_fwmcv")]
+offset_top = 7.0
+offset_bottom = 23.0
+
+[node name="IntentUI" parent="." instance=ExtResource("5_y8yvo")]
+offset_top = -24.0
+offset_bottom = -10.0
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

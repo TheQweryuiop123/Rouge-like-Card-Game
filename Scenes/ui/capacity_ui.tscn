@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://ksjd378iiwmd"]
+
+[ext_resource type="Script" uid="uid://c4g3u10rili8b" path="res://Scenes/ui/capacity_ui.gd" id="1_7f3ge"]
+[ext_resource type="Texture2D" uid="uid://bxa8pkakcodgw" path="res://art/tile_0082.png" id="2_7f3ge"]
+
+[node name="CapacityUI" type="HBoxContainer"]
+offset_right = 27.0
+offset_bottom = 8.0
+size_flags_vertical = 4
+theme_override_constants/separation = 2
+script = ExtResource("1_7f3ge")
+
+[node name="Icon" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
+texture = ExtResource("2_7f3ge")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 2
+size_flags_vertical = 1
+text = "999"
+vertical_alignment = 1

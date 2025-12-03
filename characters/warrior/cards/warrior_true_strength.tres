@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=4 format=3 uid="uid://ma4jh75rm2hj"]
+
+[ext_resource type="Texture2D" uid="uid://boklhiqs1414d" path="res://art/tile_0115.png" id="1_rnlwg"]
+[ext_resource type="Script" uid="uid://doapaqhnj5b7u" path="res://characters/warrior/cards/warrior_true_strength.gd" id="2_ehbwc"]
+[ext_resource type="AudioStream" uid="uid://fjc8bobb4c42" path="res://art/true_strength.ogg" id="3_4ciyb"]
+
+[resource]
+script = ExtResource("2_ehbwc")
+id = "warrior_true_strength"
+type = 2
+target = 0
+cost = 3
+capacity = 3
+rarity = 2
+xcost = false
+icon = ExtResource("1_rnlwg")
+tooltip_text = "[center]At the start of your turn gain 2 [color=\"ffdf00\"]muscle[/color].[/center]"
+sound = ExtResource("3_4ciyb")
+metadata/_custom_type_script = "uid://cpe31haxbeh13"

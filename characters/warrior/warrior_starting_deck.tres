@@ -1,0 +1,125 @@
+[gd_resource type="Resource" script_class="CardPile" load_steps=28 format=3 uid="uid://385wn8w3bvsl"]
+
+[ext_resource type="Script" uid="uid://cpe31haxbeh13" path="res://custom_resources/card.gd" id="1_7axcj"]
+[ext_resource type="Script" uid="uid://bf4xqdjienqyf" path="res://custom_resources/card_pile.gd" id="2_2wma6"]
+[ext_resource type="Texture2D" uid="uid://dojlh80rte165" path="res://art/tile_0107.png" id="2_85nwi"]
+[ext_resource type="Script" uid="uid://m74b483dkx80" path="res://characters/warrior/cards/warrior_ww.gd" id="3_1kjuq"]
+[ext_resource type="Texture2D" uid="uid://cqcal03735mv8" path="res://art/tile_0118.png" id="3_m7ai2"]
+[ext_resource type="AudioStream" uid="uid://dixklg6g4jnsq" path="res://art/slash.ogg" id="4_f16q7"]
+[ext_resource type="Script" uid="uid://c738uvnjia2h0" path="res://characters/warrior/cards/warrior_axe_attack.gd" id="4_g8cso"]
+[ext_resource type="Texture2D" uid="uid://boklhiqs1414d" path="res://art/tile_0115.png" id="5_0t4d5"]
+[ext_resource type="AudioStream" uid="uid://b1vpjjmi5cj3n" path="res://art/axe.ogg" id="5_alsod"]
+[ext_resource type="Script" uid="uid://doapaqhnj5b7u" path="res://characters/warrior/cards/warrior_true_strength.gd" id="6_mnaar"]
+[ext_resource type="AudioStream" uid="uid://fjc8bobb4c42" path="res://art/true_strength.ogg" id="7_pyrna"]
+[ext_resource type="Texture2D" uid="uid://44jbm5bqr4k" path="res://art/tile_0117.png" id="8_if4vg"]
+[ext_resource type="Script" uid="uid://d3fl1u1f4631j" path="res://characters/warrior/cards/warrior_big_slam.gd" id="9_6qjmb"]
+[ext_resource type="Texture2D" uid="uid://oe7v35ii8vrs" path="res://art/tile_0102.png" id="9_pt3hb"]
+[ext_resource type="Script" uid="uid://dqvov0dog3gdc" path="res://characters/warrior/cards/warrior_block.gd" id="10_0t4d5"]
+[ext_resource type="AudioStream" uid="uid://df64e7qat73gs" path="res://art/block.ogg" id="11_mnaar"]
+[ext_resource type="Texture2D" uid="uid://dytq0eumwvky6" path="res://art/tile_0074.png" id="12_pyrna"]
+[ext_resource type="Script" uid="uid://b0p3kcnxshn1e" path="res://characters/warrior/cards/warrior_iron_wave.gd" id="13_if4vg"]
+
+[sub_resource type="Resource" id="Resource_0t4d5"]
+script = ExtResource("4_g8cso")
+id = "warrior_axe_attack"
+target = 1
+cost = 1
+icon = ExtResource("3_m7ai2")
+tooltip_text = "[center]Deal [color=red]6[/color] damage.[/center]"
+sound = ExtResource("5_alsod")
+metadata/_custom_type_script = "uid://cpe31haxbeh13"
+
+[sub_resource type="Resource" id="Resource_mnaar"]
+script = ExtResource("4_g8cso")
+id = "warrior_axe_attack"
+target = 1
+cost = 1
+icon = ExtResource("3_m7ai2")
+tooltip_text = "[center]Deal [color=red]6[/color] damage.[/center]"
+sound = ExtResource("5_alsod")
+metadata/_custom_type_script = "uid://cpe31haxbeh13"
+
+[sub_resource type="Resource" id="Resource_5wqox"]
+script = ExtResource("6_mnaar")
+id = "warrior_true_strength"
+type = 2
+cost = 3
+capacity = 3
+rarity = 2
+icon = ExtResource("5_0t4d5")
+tooltip_text = "[center]At the start of your turn gain 2 [color=\"ffdf00\"]muscle[/color].[/center]"
+sound = ExtResource("7_pyrna")
+metadata/_custom_type_script = "uid://cpe31haxbeh13"
+
+[sub_resource type="Resource" id="Resource_0vidu"]
+script = ExtResource("9_6qjmb")
+id = "warrior_big_slam"
+target = 1
+cost = 2
+capacity = 2
+rarity = 1
+icon = ExtResource("8_if4vg")
+tooltip_text = "[center]Deal [color=\"ff0000\"]10[/color] damage and apply 2 [color=\"ffdf00\"]Exposed[/color].[/center]"
+sound = ExtResource("4_f16q7")
+metadata/_custom_type_script = "uid://cpe31haxbeh13"
+
+[sub_resource type="Resource" id="Resource_av5i2"]
+script = ExtResource("10_0t4d5")
+id = "warrior_block"
+type = 1
+cost = 1
+icon = ExtResource("9_pt3hb")
+tooltip_text = "[center]Gain [color=\"0044ff\"]5[/color] block. [/center]"
+sound = ExtResource("11_mnaar")
+metadata/_custom_type_script = "uid://cpe31haxbeh13"
+
+[sub_resource type="Resource" id="Resource_rt4gq"]
+script = ExtResource("10_0t4d5")
+id = "warrior_block"
+type = 1
+cost = 1
+icon = ExtResource("9_pt3hb")
+tooltip_text = "[center]Gain [color=\"0044ff\"]5[/color] block. [/center]"
+sound = ExtResource("11_mnaar")
+metadata/_custom_type_script = "uid://cpe31haxbeh13"
+
+[sub_resource type="Resource" id="Resource_pm064"]
+script = ExtResource("13_if4vg")
+id = "warrior_iron_wave"
+target = 4
+cost = 1
+capacity = 1
+icon = ExtResource("12_pyrna")
+tooltip_text = "Deal 5 damage, gain 5 block"
+sound = ExtResource("5_alsod")
+metadata/_custom_type_script = "uid://cpe31haxbeh13"
+
+[sub_resource type="Resource" id="Resource_nu0em"]
+script = ExtResource("13_if4vg")
+id = "warrior_iron_wave"
+target = 4
+cost = 1
+capacity = 1
+icon = ExtResource("12_pyrna")
+tooltip_text = "Deal 5 damage, gain 5 block"
+sound = ExtResource("5_alsod")
+metadata/_custom_type_script = "uid://cpe31haxbeh13"
+
+[sub_resource type="Resource" id="Resource_pt3hb"]
+script = ExtResource("3_1kjuq")
+id = "warrior_ww"
+target = 2
+cost = 1
+capacity = 1
+xcost = true
+has_alpha_upgrade = true
+icon = ExtResource("2_85nwi")
+tooltip_text = "Deal 2 damage to all enemies X times"
+sound = ExtResource("4_f16q7")
+metadata/_custom_type_script = "uid://cpe31haxbeh13"
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("2_2wma6")
+cards = Array[ExtResource("1_7axcj")]([SubResource("Resource_0t4d5"), SubResource("Resource_mnaar"), SubResource("Resource_5wqox"), SubResource("Resource_0vidu"), SubResource("Resource_av5i2"), SubResource("Resource_rt4gq"), SubResource("Resource_pm064"), SubResource("Resource_nu0em"), SubResource("Resource_pt3hb")])
+metadata/_custom_type_script = "uid://bf4xqdjienqyf"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CharacterStats" load_steps=4 format=3 uid="uid://q8aedyobjfu4"]
+
+[ext_resource type="Script" uid="uid://cs4xswtyqo810" path="res://custom_resources/character_stats.gd" id="1_idu3k"]
+[ext_resource type="Texture2D" uid="uid://dpfqok8tuy4r7" path="res://art/tile_0084.png" id="1_ielc2"]
+[ext_resource type="Resource" uid="uid://385wn8w3bvsl" path="res://characters/warrior/warrior_starting_deck.tres" id="3_ihxtb"]
+
+[resource]
+script = ExtResource("1_idu3k")
+character_name = "Wizard"
+description = "Magic pew pew"
+portrait = ExtResource("1_ielc2")
+starting_deck = ExtResource("3_ihxtb")
+cards_per_turn = 5
+max_mana = 4
+max_health = 27
+art = ExtResource("1_ielc2")
+metadata/_custom_type_script = "uid://cs4xswtyqo810"

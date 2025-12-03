@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=4 format=3 uid="uid://5r7nnye7tmtr"]
+
+[ext_resource type="Texture2D" uid="uid://44jbm5bqr4k" path="res://art/tile_0117.png" id="1_odk1c"]
+[ext_resource type="Script" uid="uid://d3fl1u1f4631j" path="res://characters/warrior/cards/warrior_big_slam.gd" id="1_quy02"]
+[ext_resource type="AudioStream" uid="uid://dixklg6g4jnsq" path="res://art/slash.ogg" id="3_jtyte"]
+
+[resource]
+script = ExtResource("1_quy02")
+id = "warrior_big_slam"
+type = 0
+target = 1
+cost = 2
+capacity = 2
+rarity = 1
+xcost = false
+icon = ExtResource("1_odk1c")
+tooltip_text = "[center]Deal [color=\"ff0000\"]10[/color] damage and apply 2 [color=\"ffdf00\"]Exposed[/color].[/center]"
+sound = ExtResource("3_jtyte")
+metadata/_custom_type_script = "uid://cpe31haxbeh13"
