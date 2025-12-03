@@ -16,7 +16,7 @@ func add_card(card: Card) -> void:
 	Events.card_drawn.emit(new_card_ui)
 	
 	#testing code
-	new_card_ui.card.upgrade_card(Card.UpgradeType.ALPHA)
+	#new_card_ui.card.upgrade_card(Card.UpgradeType.ALPHA)
 	#new_card_ui.card.upgrade_card(Card.UpgradeType.BETA)
 	#new_card_ui.card.upgrade_card(Card.UpgradeType.GAMMA)
 	#for drawcard: CardUI in new_card_ui.get_children():
