@@ -22,11 +22,11 @@ const RARITY_COLOURS := {
 @export var rarity: Rarity
 @export var xcost : bool
 
-@export_group("Upgrades")
-@export var has_alpha_upgrade : bool
-@export var has_beta_upgrade : bool
-@export var has_gamma_upgrade : bool
-@export var is_upgraded : bool
+#@export_group("Upgrades")
+var has_alpha_upgrade : bool
+var has_beta_upgrade : bool
+var has_gamma_upgrade : bool
+var is_upgraded : bool
 
 @export_group("Card Visuals")
 @export var icon: Texture
