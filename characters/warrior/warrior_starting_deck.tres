@@ -112,7 +112,6 @@ target = 2
 cost = 1
 capacity = 1
 xcost = true
-has_alpha_upgrade = true
 icon = ExtResource("2_85nwi")
 tooltip_text = "Deal 2 damage to all enemies X times"
 sound = ExtResource("4_f16q7")
