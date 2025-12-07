@@ -9,6 +9,7 @@ signal card_played(card: Card)
 signal card_tooltip_requested(card: Card)
 signal tooltip_hide_requested
 signal card_drawn(card_ui: CardUI)
+signal hand_size(int)
 
 #Player-Related Events
 signal player_hand_drawn

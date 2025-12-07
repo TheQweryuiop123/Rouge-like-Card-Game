@@ -3,23 +3,24 @@ extends Node
 
 const HAND_DRAW_INTERVAL := 0.25
 const HAND_DISCARD_INTERVAL := 0.25
+const MAX_HAND_SIZE := 7
 
 @export var hand: Hand
 
 var character: CharacterStats
-
+var can_draw: bool
 
 func _ready() -> void:
 	Events.card_played.connect(_on_card_played)
+	Events.hand_size.connect(_can_draw)
 
 func start_battle(char_stats: CharacterStats) -> void:
 	character = char_stats
 	character.draw_pile = character.deck.duplicate_deep()
-	#character.draw_pile.clear()
-	#character.deck.clear()
 	#character.draw_pile.cards[1].upgrade_card(Card.UpgradeType.ALPHA)
 	character.draw_pile.shuffle()
 	character.discard = CardPile.new()
+	can_draw = true
 	start_turn()
 
 
@@ -36,23 +37,36 @@ func end_turn() -> void:
 
 
 func draw_card() -> void:
-	reshuffle_deck_from_discard()
-	hand.add_card(character.draw_pile.draw_card())
-	#return if desired to shuffle after drawing too 
-	#reshuffle_deck_from_discard()
-	#pass
+	if can_draw == true:
+		reshuffle_deck_from_discard()
+		hand.add_card(character.draw_pile.draw_card())
+		#return if desired to shuffle after drawing too 
+		#reshuffle_deck_from_discard()
+		#pass
 
 func draw_cards(amount: int) -> void:
-	var tween := create_tween()
-	for i in range(amount):
-		tween.tween_callback(draw_card)
-		tween.tween_interval(HAND_DRAW_INTERVAL)
+	if can_draw == true:
+		var tween := create_tween()
+		for i in range(amount):
+			tween.tween_callback(draw_card)
+			tween.tween_interval(HAND_DRAW_INTERVAL)
 		
-	tween.finished.connect(
-		func(): Events.player_hand_drawn.emit()
-	)
-	
-	
+		tween.finished.connect(
+			func(): Events.player_hand_drawn.emit()
+		)
+
+func _can_draw(cards: int) -> void:
+	if cards < MAX_HAND_SIZE:
+		print("space in hand")
+		can_draw = true
+		return
+	else:
+		print ("hand full")
+		can_draw = false
+		print(can_draw)
+		return
+
+
 func discard_cards() -> void:
 	var tween := create_tween()
 	for card_ui in hand.get_children():

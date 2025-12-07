@@ -1,0 +1,110 @@
+[gd_scene load_steps=7 format=3 uid="uid://cs0ahlvuk3dc0"]
+
+[ext_resource type="Theme" uid="uid://b346b0h5nqi7y" path="res://main_theme.tres" id="1_gpbr1"]
+[ext_resource type="Script" uid="uid://dmudweph3is5i" path="res://Scenes/ui/card_visuals_enlarged.gd" id="2_1vs5b"]
+[ext_resource type="Resource" uid="uid://cn86upcaoyny8" path="res://characters/warrior/cards/warrior_block.tres" id="3_gpbr1"]
+[ext_resource type="StyleBox" uid="uid://b5tfj05i262jk" path="res://Scenes/card-ui/card_base_stylebox.tres" id="4_a7mi7"]
+[ext_resource type="Texture2D" uid="uid://c6rme2o6dyaoj" path="res://art/tile_0104.png" id="5_3ol32"]
+[ext_resource type="Texture2D" uid="uid://b2yvl26e3njyd" path="res://art/rarity.png" id="6_r00ki"]
+
+[node name="CardVisualsEnlarged" type="Control"]
+custom_minimum_size = Vector2(25, 30)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 100.0
+offset_bottom = 120.0
+scale = Vector2(0.33, 0.33)
+theme = ExtResource("1_gpbr1")
+script = ExtResource("2_1vs5b")
+card = ExtResource("3_gpbr1")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("4_a7mi7")
+
+[node name="Cost" type="Label" parent="."]
+layout_mode = 0
+offset_left = 3.030303
+offset_top = 3.030303
+offset_right = 23.030304
+offset_bottom = 28.030304
+theme_override_font_sizes/font_size = 18
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Capacity" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 31.818176
+offset_top = 15.151514
+offset_right = 51.818176
+offset_bottom = 40.151512
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 18
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -1.5
+offset_top = 1.0
+offset_right = 5.5
+offset_bottom = 9.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 18
+text = "+"
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 20.0
+offset_right = -10.0
+offset_bottom = 30.0
+grow_horizontal = 2
+scale = Vector2(4, 4)
+mouse_filter = 2
+texture = ExtResource("5_3ol32")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Rarity" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -15.15152
+offset_top = 3.030303
+offset_right = -3.1515198
+offset_bottom = 15.030303
+grow_horizontal = 0
+texture = ExtResource("6_r00ki")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Description" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 61.0
+offset_right = 98.0
+offset_bottom = 117.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+text = "[center]Gain [color=\"0044ff\"]5[/color] block. [/center]"

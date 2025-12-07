@@ -63,6 +63,7 @@ text = "Skip (Gain 1 capacity)"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(50, 14)
 layout_mode = 2
+size_flags_horizontal = 4
 text = "Go Back"
 
 [node name="CardToolTipPopup" parent="." instance=ExtResource("2_2vheq")]

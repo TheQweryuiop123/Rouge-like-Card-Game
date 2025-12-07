@@ -14,6 +14,9 @@ func add_card(card: Card) -> void:
 	new_card_ui.parent = self
 	new_card_ui.char_stats = char_stats
 	Events.card_drawn.emit(new_card_ui)
+	#print(get_child_count())
+	Events.hand_size.emit(get_child_count())
+	#print(get_child_count())
 	
 	#testing code
 	#new_card_ui.card.upgrade_card(Card.UpgradeType.ALPHA)
@@ -27,6 +30,7 @@ func add_card(card: Card) -> void:
 
 func discard_card(card:CardUI) -> void:
 	card.queue_free()
+	Events.hand_size.emit(get_child_count())
 
 
 func disable_hand() -> void:
@@ -40,3 +44,6 @@ func _on_card_ui_reparent_requested(child: CardUI) -> void:
 	var new_index := clampi(child.original_index, 0, get_child_count())
 	move_child.call_deferred(child, new_index)
 	child.set_deferred("disabled", false)
+
+func _input(event: InputEvent) -> void:
+	Events.hand_size.emit(get_child_count())
