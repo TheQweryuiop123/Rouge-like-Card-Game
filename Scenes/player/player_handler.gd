@@ -57,13 +57,13 @@ func draw_cards(amount: int) -> void:
 
 func _can_draw(cards: int) -> void:
 	if cards < MAX_HAND_SIZE:
-		print("space in hand")
+		#print("space in hand")
 		can_draw = true
 		return
 	else:
-		print ("hand full")
+		#print ("hand full")
 		can_draw = false
-		print(can_draw)
+		#print(can_draw)
 		return
 
 
