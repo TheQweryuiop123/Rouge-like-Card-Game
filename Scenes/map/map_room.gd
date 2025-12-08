@@ -19,7 +19,6 @@ const ICONS := {
 var available := false : set = set_available
 var room: Room : set = set_room
 
-
 func set_available(new_value: bool) -> void:
 	available = new_value
 	
@@ -47,3 +46,15 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 #is called by the AnimationPlayer when "select" finishes its animation
 func _on_map_room_selected() -> void:
 	selected.emit(room)
+
+func was_selected() -> bool:
+	return room.was_selected
+	
+func play_anim(type: int) -> void:
+	match type:
+		0:
+			animation_player.play("RESET")
+		1:
+			animation_player.play("select_2")
+		_:
+			return

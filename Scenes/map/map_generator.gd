@@ -9,9 +9,11 @@ const MAP_WIDTH := 7
 const PATHS := 6
 const MONSTER_ROOM_WEIGHT := 10.0
 const SHOP_ROOM_WEIGHT := 2.5
-const CAMPFIRE_ROOM_WIGHT := 4.0
+const CAMPFIRE_ROOM_WEIGHT := 4.0
+const ELITE_ROOM_WEIGHT := 6.0
 const MAX_UNIQUE_POINTS := 4.0
 const MIN_UNIQUE_POINTS := 2.0
+const HORIZONTAL_PATH_CHANCE := 10.0
 
 var random_room_type_weights = {
 	Room.Type.MONSTER: 0.0,
@@ -83,6 +85,14 @@ func _get_random_starting_points() -> Array[int]:
 func _setup_connection(i: int, j: int) -> int:
 	var next_room: Room
 	var current_room := map_data[i][j] as Room
+	var chance := randi_range(0, 100)
+	var horizontal_next_room: Room
+	var random_jhor := clampi(randi_range(j-1,j+1),0, MAP_WIDTH-1)
+	horizontal_next_room = map_data[i][random_jhor]
+	
+	if HORIZONTAL_PATH_CHANCE > chance: 
+		current_room.horizontal_next_rooms.append(horizontal_next_room)
+		horizontal_next_room.horizontal_next_rooms.append(current_room)
 	
 	while not next_room or _would_cross_existing_path(i, j, next_room):
 		var random_j := clampi(randi_range(j-1,j+1),0, MAP_WIDTH-1)
@@ -129,10 +139,11 @@ func _setup_boss_room() -> void:
 
 func _setup_random_room_weights() -> void:
 	random_room_type_weights[Room.Type.MONSTER] = MONSTER_ROOM_WEIGHT
-	random_room_type_weights[Room.Type.CAMPFIRE] = MONSTER_ROOM_WEIGHT + CAMPFIRE_ROOM_WIGHT
-	random_room_type_weights[Room.Type.SHOP] = MONSTER_ROOM_WEIGHT + CAMPFIRE_ROOM_WIGHT + SHOP_ROOM_WEIGHT
-	random_room_type_total_weight = MONSTER_ROOM_WEIGHT + CAMPFIRE_ROOM_WIGHT + SHOP_ROOM_WEIGHT
-
+	random_room_type_weights[Room.Type.CAMPFIRE] = MONSTER_ROOM_WEIGHT + CAMPFIRE_ROOM_WEIGHT
+	random_room_type_weights[Room.Type.SHOP] = MONSTER_ROOM_WEIGHT + CAMPFIRE_ROOM_WEIGHT + SHOP_ROOM_WEIGHT
+	random_room_type_total_weight = MONSTER_ROOM_WEIGHT + CAMPFIRE_ROOM_WEIGHT + SHOP_ROOM_WEIGHT
+	#TODO add elites
+	
 func _setup_room_types() -> void:
 	#first floor is always a hallway fight
 	for room: Room in map_data[0]:
@@ -209,3 +220,15 @@ func _get_random_room_by_weight() -> Room.Type:
 			return type
 	
 	return Room.Type.MONSTER
+
+func _setup_horizontal_paths(i: int, j: int) -> int:
+	var horizontal_next_room: Room
+	var current_room := map_data[i][j] as Room
+	var random_j := 0
+	while not horizontal_next_room or random_j != j:
+		random_j = clampi(randi_range(j-1,j+1),0, MAP_WIDTH-1)
+		horizontal_next_room = map_data[i][random_j]
+	var chance := randi_range(0, 100)
+	if HORIZONTAL_PATH_CHANCE > chance: 
+		current_room.horizontal_next_room.append(horizontal_next_room)
+	return horizontal_next_room.column

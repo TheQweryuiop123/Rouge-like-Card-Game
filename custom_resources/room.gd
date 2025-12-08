@@ -9,6 +9,8 @@ enum Type {NOT_ASSIGNED, MONSTER, TREASURE, CAMPFIRE, SHOP, BOSS, ELITE}
 @export var position: Vector2
 @export var next_rooms: Array[Room]
 @export var selected := false
+@export var horizontal_next_rooms: Array[Room]
+@export var was_selected := false
 
 
 

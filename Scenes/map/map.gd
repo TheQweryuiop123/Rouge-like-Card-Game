@@ -56,6 +56,8 @@ func unlock_next_rooms() -> void:
 	for map_room: MapRoom in rooms.get_children():
 		if last_room.next_rooms.has(map_room.room):
 			map_room.available = true
+		if last_room.horizontal_next_rooms.has(map_room.room):
+			map_room.available = true
 
 func show_map() -> void:
 	show()
@@ -84,12 +86,37 @@ func _connect_lines(room: Room) -> void:
 		new_map_line.add_point(room.position)
 		new_map_line.add_point(next.position)
 		lines.add_child(new_map_line)
+		
+	if room.horizontal_next_rooms.is_empty():
+		return
+	for horizontal_next: Room in room.horizontal_next_rooms:
+		if horizontal_next.next_rooms.is_empty():
+			return
+		var horizontal_map_line := MAP_LINE.instantiate() as Line2D
+		horizontal_map_line.add_point(room.position)
+		horizontal_map_line.add_point(horizontal_next.position)
+		lines.add_child(horizontal_map_line)
 
 func _on_map_room_selected(room: Room) -> void:
+	room.was_selected = true
 	for map_room: MapRoom in rooms.get_children():
 		if map_room.room.row == room.row:
-			map_room.available = false #TODO change this so it works with laternal paths
+			map_room.available = false 
+		for next_room : Room in room.next_rooms:
+			if map_room.room != next_room:
+				map_room.available = false
+		for horizontal : Room in room.horizontal_next_rooms:
+			if map_room.room == horizontal:
+				map_room.available = true
+		if map_room.was_selected() == true:
+			map_room.available = false
+			map_room.play_anim(0)
+			map_room.play_anim(1)
+		if map_room.room.row < room.row:
+			map_room.available = false
 		
 		last_room = room
-		floors_climbed += 1
+		if map_room.position > last_room.position:
+			floors_climbed += 1
+	last_room.horizontal_next_rooms.clear()
 	Events.map_exited.emit(room)
