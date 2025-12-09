@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BattleStats" load_steps=3 format=3 uid="uid://dhn0mxi6fk1iu"]
+
+[ext_resource type="Script" uid="uid://tkdc7onp0qge" path="res://custom_resources/battle_stats.gd" id="1_mok30"]
+[ext_resource type="PackedScene" uid="uid://btc4tvgf7gpn6" path="res://battles/tier_0_crab.tscn" id="1_wj7ra"]
+
+[resource]
+script = ExtResource("1_mok30")
+weight = 3.0
+gold_reward_min = 25
+gold_reward_max = 38
+enemies = ExtResource("1_wj7ra")
+metadata/_custom_type_script = "uid://tkdc7onp0qge"

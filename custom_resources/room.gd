@@ -11,6 +11,8 @@ enum Type {NOT_ASSIGNED, MONSTER, TREASURE, CAMPFIRE, SHOP, BOSS, ELITE}
 @export var selected := false
 @export var horizontal_next_rooms: Array[Room]
 @export var was_selected := false
+#Only for monster/elite/boss rooms
+@export var battle_stats: BattleStats
 
 
 

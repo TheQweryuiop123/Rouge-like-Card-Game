@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BattleStats" load_steps=3 format=3 uid="uid://c08buusvy0j6o"]
+
+[ext_resource type="PackedScene" uid="uid://bswqllx32j7mg" path="res://battles/tier_0_bats_2.tscn" id="1_qoaud"]
+[ext_resource type="Script" uid="uid://tkdc7onp0qge" path="res://custom_resources/battle_stats.gd" id="2_ykaxx"]
+
+[resource]
+script = ExtResource("2_ykaxx")
+weight = 2.5
+gold_reward_min = 30
+gold_reward_max = 40
+enemies = ExtResource("1_qoaud")
+metadata/_custom_type_script = "uid://tkdc7onp0qge"

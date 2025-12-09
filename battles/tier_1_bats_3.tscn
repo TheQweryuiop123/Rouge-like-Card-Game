@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://davia65l7t5aj"]
+
+[ext_resource type="PackedScene" uid="uid://bji1s3he5vr5b" path="res://Scenes/enemy/enemy.tscn" id="1_iaxdk"]
+[ext_resource type="Resource" uid="uid://cf6ewnhrgar1a" path="res://enemies/bat/bat_enemy.tres" id="2_1iaka"]
+
+[node name="tier_1_bats3" type="Node2D"]
+
+[node name="Enemy" parent="." instance=ExtResource("1_iaxdk")]
+position = Vector2(143, 94)
+stats = ExtResource("2_1iaka")
+
+[node name="Enemy2" parent="." instance=ExtResource("1_iaxdk")]
+position = Vector2(185, 66)
+stats = ExtResource("2_1iaka")
+
+[node name="Enemy3" parent="." instance=ExtResource("1_iaxdk")]
+position = Vector2(223, 95)
+stats = ExtResource("2_1iaka")

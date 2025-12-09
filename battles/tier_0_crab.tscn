@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://btc4tvgf7gpn6"]
+
+[ext_resource type="PackedScene" uid="uid://bji1s3he5vr5b" path="res://Scenes/enemy/enemy.tscn" id="1_rpaj7"]
+[ext_resource type="Resource" uid="uid://cic7s1d88whri" path="res://enemies/crab/crab_enemy.tres" id="2_fxt1f"]
+
+[node name="tier_0_crab" type="Node2D"]
+
+[node name="Enemy" parent="." instance=ExtResource("1_rpaj7")]
+position = Vector2(196, 89)
+stats = ExtResource("2_fxt1f")

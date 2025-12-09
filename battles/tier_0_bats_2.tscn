@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://bswqllx32j7mg"]
+
+[ext_resource type="PackedScene" uid="uid://bji1s3he5vr5b" path="res://Scenes/enemy/enemy.tscn" id="1_qv72m"]
+[ext_resource type="Resource" uid="uid://cf6ewnhrgar1a" path="res://enemies/bat/bat_enemy.tres" id="2_3ob72"]
+
+[node name="Tier0Bats2" type="Node2D"]
+
+[node name="Enemy" parent="." instance=ExtResource("1_qv72m")]
+position = Vector2(181, 96)
+stats = ExtResource("2_3ob72")
+
+[node name="Enemy2" parent="." instance=ExtResource("1_qv72m")]
+position = Vector2(224, 96)
+stats = ExtResource("2_3ob72")

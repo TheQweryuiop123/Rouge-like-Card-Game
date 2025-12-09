@@ -13,6 +13,7 @@ const MAP_LINE = preload("res://Scenes/map/map_line.tscn")
 
 var map_data: Array[Array]
 var floors_climbed: int
+var current_height: int
 var last_room: Room
 var camera_edge_y: float
 
@@ -115,8 +116,8 @@ func _on_map_room_selected(room: Room) -> void:
 		if map_room.room.row < room.row:
 			map_room.available = false
 		
-		last_room = room
-		if map_room.position > last_room.position:
-			floors_climbed += 1
+	last_room = room
+	floors_climbed += 1
+	current_height = last_room.row + 1
 	last_room.horizontal_next_rooms.clear()
 	Events.map_exited.emit(room)

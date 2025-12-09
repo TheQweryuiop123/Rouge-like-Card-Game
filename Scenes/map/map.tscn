@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://cok6p3qb2fwn7"]
+[gd_scene load_steps=6 format=3 uid="uid://cok6p3qb2fwn7"]
 
 [ext_resource type="Script" uid="uid://bdpcacqd403o4" path="res://Scenes/map/map.gd" id="1_l7ngj"]
 [ext_resource type="Script" uid="uid://cavjcqavvrpas" path="res://Scenes/map/map_generator.gd" id="2_jhl4n"]
+[ext_resource type="Resource" uid="uid://dmjof5o80dpho" path="res://battles/battle_stats_pool.tres" id="3_xjp1v"]
 
 [sub_resource type="Gradient" id="Gradient_jhl4n"]
 colors = PackedColorArray(0.21568628, 0.21568628, 0.21568628, 1, 0.4, 0.21960784, 0.20392157, 1)
@@ -26,6 +27,7 @@ offset = Vector2(128, 72)
 
 [node name="MapGenerator" type="Node" parent="."]
 script = ExtResource("2_jhl4n")
+battle_stats_pool = ExtResource("3_xjp1v")
 
 [node name="MapBackground" type="CanvasLayer" parent="."]
 layer = -1
