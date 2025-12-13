@@ -1,8 +1,9 @@
-[gd_scene load_steps=9 format=3 uid="uid://cfe2qvamjttyi"]
+[gd_scene load_steps=10 format=3 uid="uid://cfe2qvamjttyi"]
 
 [ext_resource type="Script" uid="uid://bkaxh6acwgsso" path="res://Scenes/run/run.gd" id="1_5fep7"]
 [ext_resource type="PackedScene" uid="uid://cok6p3qb2fwn7" path="res://Scenes/map/map.tscn" id="1_j0p6t"]
 [ext_resource type="Resource" uid="uid://d25rljyxagq6m" path="res://Scenes/run/run_startup.tres" id="2_she2k"]
+[ext_resource type="PackedScene" uid="uid://chofx10gsptn7" path="res://Scenes/ui/health_ui.tscn" id="4_7i8vh"]
 [ext_resource type="PackedScene" uid="uid://dq204i03ymehk" path="res://Scenes/ui/card_pile_opener.tscn" id="4_pv4e6"]
 [ext_resource type="PackedScene" uid="uid://cktgmhkfnwtri" path="res://Scenes/ui/gold_ui.tscn" id="4_yuyfb"]
 [ext_resource type="PackedScene" uid="uid://ksjd378iiwmd" path="res://Scenes/ui/capacity_ui.tscn" id="5_cflv6"]
@@ -72,6 +73,11 @@ custom_minimum_size = Vector2(0, 18)
 anchors_preset = 10
 anchor_right = 1.0
 grow_horizontal = 2
+
+[node name="HealthUI" parent="TopBar/BarItems" instance=ExtResource("4_7i8vh")]
+unique_name_in_owner = true
+layout_mode = 2
+show_max_hp = true
 
 [node name="GoldUI" parent="TopBar/BarItems" instance=ExtResource("4_yuyfb")]
 unique_name_in_owner = true
