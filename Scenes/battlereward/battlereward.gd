@@ -127,3 +127,4 @@ func _on_card_reward_taken(card: Card, button: RewardButton) -> void:
 
 func _on_back_button_pressed() -> void:
 	Events.battle_reward_exited.emit()
+	MusicPlayer.stop()

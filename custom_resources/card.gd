@@ -64,10 +64,8 @@ func _get_targets(targets: Array[Node]) -> Array[Node]:
 func play(targets: Array[Node], char_stats: CharacterStats) -> void:
 	Events.card_played.emit(self)
 	char_stats.mana -= cost
-	
 	if is_xcost():
 		while char_stats.mana > 0:
-			print("n")
 			if is_single_targeted():
 				match target:
 					Target.SINGLE_ENEMY:
@@ -83,7 +81,6 @@ func play(targets: Array[Node], char_stats: CharacterStats) -> void:
 				char_stats.mana -= cost
 				
 	if is_xcost() and is_alpha_upgraded == true:
-		print("test")
 		if is_single_targeted():
 			match target:
 				Target.SINGLE_ENEMY:
@@ -94,7 +91,6 @@ func play(targets: Array[Node], char_stats: CharacterStats) -> void:
 					return
 		else:
 			apply_effects(_get_targets(targets), targets)
-			print("Test2")
 		
 	if is_single_targeted():
 		match target:
