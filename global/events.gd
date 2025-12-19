@@ -21,6 +21,7 @@ signal player_hit
 #Enemy-related Events
 signal enemy_action_completed(enemy: Enemy)
 signal enemy_turn_ended
+signal enemy_died(enemy: Enemy)
 
 #Battle-Related Events
 signal battle_over_screen_requested(text: String, type: BattleOverPanel.Type)

@@ -1,8 +1,12 @@
 extends Card
 
+const TRUE_STRENGTH_FORM_STATUS = preload("res://status_effects/true_strength_form.tres")
 
 func apply_effects(targets: Array[Node], secondary_targets: Array[Node]) -> void:
-	print ("Do a cool effect to us")
+	var status_effect := StatusEffect.new()
+	var true_strength := TRUE_STRENGTH_FORM_STATUS.duplicate()
+	status_effect.status = true_strength
+	status_effect.execute(targets)
 
 func upgrade_card(upgrade_type: UpgradeType) -> void:
 	match upgrade_type:

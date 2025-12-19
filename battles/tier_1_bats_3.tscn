@@ -6,7 +6,7 @@
 [node name="tier_1_bats3" type="Node2D"]
 
 [node name="Enemy" parent="." instance=ExtResource("1_iaxdk")]
-position = Vector2(143, 94)
+position = Vector2(143, 79)
 stats = ExtResource("2_1iaka")
 
 [node name="Enemy2" parent="." instance=ExtResource("1_iaxdk")]
@@ -14,5 +14,5 @@ position = Vector2(185, 66)
 stats = ExtResource("2_1iaka")
 
 [node name="Enemy3" parent="." instance=ExtResource("1_iaxdk")]
-position = Vector2(223, 95)
+position = Vector2(223, 80)
 stats = ExtResource("2_1iaka")

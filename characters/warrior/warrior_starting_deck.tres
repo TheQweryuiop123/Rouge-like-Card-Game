@@ -51,13 +51,14 @@ tooltip_text = "[center]At the start of your turn gain 2 [color=\"ffdf00\"]muscl
 sound = ExtResource("7_pyrna")
 metadata/_custom_type_script = "uid://cpe31haxbeh13"
 
-[sub_resource type="Resource" id="Resource_0vidu"]
+[sub_resource type="Resource" id="Resource_pyrna"]
 script = ExtResource("9_6qjmb")
 id = "warrior_big_slam"
 target = 1
 cost = 2
 capacity = 2
 rarity = 1
+exhausts = true
 icon = ExtResource("8_if4vg")
 tooltip_text = "[center]Deal [color=\"ff0000\"]10[/color] damage and apply 2 [color=\"ffdf00\"]Exposed[/color].[/center]"
 sound = ExtResource("4_f16q7")
@@ -120,5 +121,5 @@ metadata/_custom_type_script = "uid://cpe31haxbeh13"
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_2wma6")
-cards = Array[ExtResource("1_7axcj")]([SubResource("Resource_0t4d5"), SubResource("Resource_mnaar"), SubResource("Resource_5wqox"), SubResource("Resource_0vidu"), SubResource("Resource_av5i2"), SubResource("Resource_rt4gq"), SubResource("Resource_pm064"), SubResource("Resource_nu0em"), SubResource("Resource_pt3hb")])
+cards = Array[ExtResource("1_7axcj")]([SubResource("Resource_0t4d5"), SubResource("Resource_mnaar"), SubResource("Resource_5wqox"), SubResource("Resource_pyrna"), SubResource("Resource_av5i2"), SubResource("Resource_rt4gq"), SubResource("Resource_pm064"), SubResource("Resource_nu0em"), SubResource("Resource_pt3hb")])
 metadata/_custom_type_script = "uid://bf4xqdjienqyf"

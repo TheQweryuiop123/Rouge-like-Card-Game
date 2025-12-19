@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TrueStrengthFormStatus" load_steps=3 format=3 uid="uid://br7rmu3bp7a0s"]
+
+[ext_resource type="Texture2D" uid="uid://boklhiqs1414d" path="res://art/tile_0115.png" id="1_mmedi"]
+[ext_resource type="Script" uid="uid://bpsydicsscogu" path="res://status_effects/true_strength_form.gd" id="2_mmedi"]
+
+[resource]
+script = ExtResource("2_mmedi")
+id = "true_strength_form"
+icon = ExtResource("1_mmedi")
+tooltip = "Gain x muscle at the start of each turn"
+metadata/_custom_type_script = "uid://cpphdhje8u84n"

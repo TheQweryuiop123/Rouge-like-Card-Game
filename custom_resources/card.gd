@@ -21,6 +21,7 @@ const RARITY_COLOURS := {
 @export var capacity : int
 @export var rarity: Rarity
 @export var xcost : bool
+@export var exhausts : bool = false
 
 #@export_group("Upgrades")
 var has_alpha_upgrade : bool

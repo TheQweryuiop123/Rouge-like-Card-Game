@@ -6,9 +6,9 @@
 [node name="Tier0Bats2" type="Node2D"]
 
 [node name="Enemy" parent="." instance=ExtResource("1_qv72m")]
-position = Vector2(181, 96)
+position = Vector2(181, 64)
 stats = ExtResource("2_3ob72")
 
 [node name="Enemy2" parent="." instance=ExtResource("1_qv72m")]
-position = Vector2(224, 96)
+position = Vector2(224, 73)
 stats = ExtResource("2_3ob72")

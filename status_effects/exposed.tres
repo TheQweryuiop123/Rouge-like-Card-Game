@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ExposedStatus" load_steps=3 format=3 uid="uid://ceew5xvd2pbv3"]
+
+[ext_resource type="Texture2D" uid="uid://chtpxhepxfv81" path="res://art/expose.png" id="1_jjtec"]
+[ext_resource type="Script" uid="uid://cdqkd5ub8tjgp" path="res://status_effects/exposed.gd" id="2_jjtec"]
+
+[resource]
+script = ExtResource("2_jjtec")
+id = "exposed"
+stack_type = 2
+can_expire = true
+duration = 1
+stacks = 1
+icon = ExtResource("1_jjtec")
+tooltip = "Take n% more damage from attacks for y turns"
+metadata/_custom_type_script = "uid://cpphdhje8u84n"
