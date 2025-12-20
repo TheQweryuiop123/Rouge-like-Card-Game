@@ -1,18 +1,21 @@
 extends Card
 
-var damage = 6
-
 func apply_effects(targets: Array[Node], secondary_targets: Array[Node]) -> void:
+	#print(is_alpha_upgraded)
 	var damage_effect := DamageEffect.new()
-	damage_effect.amount = damage
+	damage_effect.amount = _get_damage()
 	damage_effect.sound = sound
 	damage_effect.execute(targets)
+	#for target: Enemy in targets:
+	#	if target.stats.health + target.stats.block <= _get_damage():
+	#		print("killed target")
+	#		_on_kill(secondary_targets[0])
 
 func upgrade_card(upgrade_type: UpgradeType) -> void:
 	match upgrade_type:
 		UpgradeType.ALPHA:
 			damage = 8
-			tooltip_text = "[center]Deal [color=red]8[/color] damage.[/center]"
+			tooltip_text = "[center]Deal [color=red] %s [/color] damage.[/center]" %_get_damage()
 			is_upgraded = true
 			is_alpha_upgraded = true
 		UpgradeType.BETA:
@@ -21,3 +24,14 @@ func upgrade_card(upgrade_type: UpgradeType) -> void:
 			pass
 		_:
 			pass
+
+func _on_kill(player: Player) -> void:
+	#for card : Card in player.stats.deck.cards:
+	#	if card.id == self.id:
+	#		card.upgrade_card(Card.UpgradeType.ALPHA)
+	#self.upgrade_card(Card.UpgradeType.ALPHA)
+	#self.tooltip_text = "[center]Deal [color=red] %s [/color] damage.[/center]" %_get_damage()
+	pass
+
+func _get_damage() -> int:
+	return damage

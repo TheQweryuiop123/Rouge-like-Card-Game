@@ -1,7 +1,5 @@
 extends Card
 
-var damage = 4
-
 func apply_effects(targets: Array[Node], secondary_targets: Array[Node]) -> void:
 	var damage_effect := DamageEffect.new()
 	damage_effect.amount = damage

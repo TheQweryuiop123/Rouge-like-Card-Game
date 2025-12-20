@@ -24,6 +24,7 @@ func set_card(value: Card) -> void:
 	
 	if card.is_upgraded:
 		label.visible = true
+		
 	icon.texture = card.icon
 	rarity.modulate = Card.RARITY_COLOURS[card.rarity]
 	capacity.text = str(card.capacity)

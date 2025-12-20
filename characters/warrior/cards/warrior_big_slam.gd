@@ -1,6 +1,5 @@
 extends Card
 
-var damage := 4
 var exposed_duration := 2
 
 const EXPOSED_STATUS = preload("res://status_effects/exposed.tres")

@@ -5,6 +5,7 @@ extends Control
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var rest_button: Button = $UILayer/UI/RestButton
+@onready var upgrade_button: Button = $UILayer/UI/UpgradeButton
 
 
 func _on_rest_button_pressed() -> void:
@@ -15,7 +16,10 @@ func _on_rest_button_pressed() -> void:
 
 
 func _on_upgrade_button_pressed() -> void:
-	pass # Replace with function body. #TODO implement upgrades
+	for card: Card in char_stats.deck.cards:
+		card.upgrade_card(Card.UpgradeType.ALPHA)
+	upgrade_button.disabled = true
+	animation_player.play("fade_out") #temporary effect, will need to redo this for card selection
 
 #this is called from the animation player at the end of fade_out
 func _on_fade_out_finished() -> void:

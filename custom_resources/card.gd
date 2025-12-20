@@ -22,12 +22,14 @@ const RARITY_COLOURS := {
 @export var rarity: Rarity
 @export var xcost : bool
 @export var exhausts : bool = false
+@export var damage : int
+@export var block : int
 
-#@export_group("Upgrades")
-var has_alpha_upgrade : bool
-var has_beta_upgrade : bool
-var has_gamma_upgrade : bool
-var is_upgraded : bool
+@export_group("Upgrades")
+@export var has_alpha_upgrade : bool
+@export var has_beta_upgrade : bool
+@export var has_gamma_upgrade : bool
+@export var is_upgraded : bool
 
 @export_group("Card Visuals")
 @export var icon: Texture
@@ -96,7 +98,7 @@ func play(targets: Array[Node], char_stats: CharacterStats) -> void:
 	if is_single_targeted():
 		match target:
 			Target.SINGLE_ENEMY:
-				apply_effects(targets, targets)
+				apply_effects(targets, targets[0].get_tree().get_nodes_in_group("player"))
 			Target.SELF_AND_ENEMY:
 				apply_effects(targets, targets[0].get_tree().get_nodes_in_group("player"))
 			_:

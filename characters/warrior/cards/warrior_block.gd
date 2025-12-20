@@ -1,7 +1,5 @@
 extends Card
 
-var block = 5
-
 func apply_effects(targets: Array[Node], secondary_targets: Array[Node]) -> void:
 	var block_effect := BlockEffect.new()
 	block_effect.amount = block
