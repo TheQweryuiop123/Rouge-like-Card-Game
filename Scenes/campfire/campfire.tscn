@@ -1,8 +1,9 @@
-[gd_scene load_steps=15 format=3 uid="uid://bic1nnjpli665"]
+[gd_scene load_steps=16 format=3 uid="uid://bic1nnjpli665"]
 
 [ext_resource type="Script" uid="uid://7hu7dpr1vygv" path="res://Scenes/campfire/campfire.gd" id="1_n7k1h"]
 [ext_resource type="Texture2D" uid="uid://b2yvl26e3njyd" path="res://art/rarity.png" id="2_2kqiq"]
 [ext_resource type="Resource" uid="uid://cvn5nlqrfw6cl" path="res://characters/warrior/warrior.tres" id="2_a38u6"]
+[ext_resource type="PackedScene" uid="uid://dnbjcqcglp3b2" path="res://Scenes/ui/card_upgrade_pile_view.tscn" id="4_w1t74"]
 
 [sub_resource type="Gradient" id="Gradient_n7k1h"]
 offsets = PackedFloat32Array(0, 0.023255814, 0.81860465)
@@ -208,6 +209,13 @@ horizontal_alignment = 1
 libraries = {
 &"": SubResource("AnimationLibrary_a38u6")
 }
+
+[node name="UpgradeView" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="UpgradePileView" parent="UpgradeView" instance=ExtResource("4_w1t74")]
+unique_name_in_owner = true
+visible = false
 
 [connection signal="pressed" from="UILayer/UI/RestButton" to="." method="_on_rest_button_pressed"]
 [connection signal="pressed" from="UILayer/UI/UpgradeButton" to="." method="_on_upgrade_button_pressed"]

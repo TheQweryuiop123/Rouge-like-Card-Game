@@ -30,6 +30,9 @@ const RARITY_COLOURS := {
 @export var has_beta_upgrade : bool
 @export var has_gamma_upgrade : bool
 @export var is_upgraded : bool
+@export_multiline var alpha_tooltip_text: String
+@export_multiline var beta_tooltip_text: String
+@export_multiline var gamma_tooltip_text: String
 
 @export_group("Card Visuals")
 @export var icon: Texture
