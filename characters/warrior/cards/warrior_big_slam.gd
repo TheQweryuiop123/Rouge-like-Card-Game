@@ -4,9 +4,9 @@ var exposed_duration := 2
 
 const EXPOSED_STATUS = preload("res://status_effects/exposed.tres")
 
-func apply_effects(targets: Array[Node], secondary_targets: Array[Node]) -> void:
+func apply_effects(targets: Array[Node], secondary_targets: Array[Node], modifiers: ModifierHandler) -> void:
 	var damage_effect := DamageEffect.new()
-	damage_effect.amount = damage
+	damage_effect.amount = modifiers.get_modified_values(damage, Modifier.Type.DMG_DEALT)
 	damage_effect.sound = sound
 	damage_effect.execute(targets)
 	

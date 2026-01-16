@@ -1,9 +1,9 @@
 extends Card
 
-func apply_effects(targets: Array[Node], secondary_targets: Array[Node]) -> void:
+func apply_effects(targets: Array[Node], secondary_targets: Array[Node], modifiers: ModifierHandler) -> void:
 	#print(is_alpha_upgraded)
 	var damage_effect := DamageEffect.new()
-	damage_effect.amount = _get_damage()
+	damage_effect.amount = modifiers.get_modified_values(damage, Modifier.Type.DMG_DEALT)
 	damage_effect.sound = sound
 	damage_effect.execute(targets)
 	#for target: Enemy in targets:

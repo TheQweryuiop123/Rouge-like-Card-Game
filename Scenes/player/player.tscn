@@ -1,9 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://c8ey3apfewd4e"]
+[gd_scene load_steps=7 format=3 uid="uid://c8ey3apfewd4e"]
 
 [ext_resource type="Texture2D" uid="uid://cpydvk8mq66o5" path="res://art/tile_0087.png" id="1_eo61r"]
 [ext_resource type="Script" uid="uid://4frpotvuhrkt" path="res://Scenes/player/player.gd" id="1_mxepk"]
 [ext_resource type="PackedScene" uid="uid://cvjy7g88w7v2w" path="res://Scenes/ui/stats_ui.tscn" id="2_mxepk"]
 [ext_resource type="PackedScene" uid="uid://b1y30281dtnc" path="res://Scenes/status_handler/status_handler.tscn" id="4_e41v5"]
+[ext_resource type="PackedScene" uid="uid://dku3nwtr6lhw8" path="res://Scenes/modifier_handler/modifier_handler.tscn" id="5_ca0mu"]
+[ext_resource type="PackedScene" uid="uid://cdxviawk4y5di" path="res://Scenes/modifier_handler/modifier.tscn" id="6_6upyo"]
 
 [node name="Player" type="Node2D" groups=["player"]]
 script = ExtResource("1_mxepk")
@@ -21,3 +23,13 @@ offset_top = 22.0
 offset_right = -23.0
 offset_bottom = 22.0
 status_owner = NodePath("..")
+
+[node name="ModifierHandler" parent="." instance=ExtResource("5_ca0mu")]
+
+[node name="DamageDealtModifier" parent="ModifierHandler" instance=ExtResource("6_6upyo")]
+
+[node name="DamageTakenModifier" parent="ModifierHandler" instance=ExtResource("6_6upyo")]
+type = 1
+
+[node name="CardCostModifier" parent="ModifierHandler" instance=ExtResource("6_6upyo")]
+type = 2

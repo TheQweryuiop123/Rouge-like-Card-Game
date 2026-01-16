@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://bji1s3he5vr5b"]
+[gd_scene load_steps=10 format=3 uid="uid://bji1s3he5vr5b"]
 
 [ext_resource type="Script" uid="uid://dqva2tbvdipic" path="res://Scenes/enemy/enemy.gd" id="1_is6lh"]
 [ext_resource type="Texture2D" uid="uid://1u3b3hwqd8yh" path="res://art/tile_0110.png" id="1_swltt"]
@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://cvjy7g88w7v2w" path="res://Scenes/ui/stats_ui.tscn" id="3_fwmcv"]
 [ext_resource type="PackedScene" uid="uid://c0sssp768fna7" path="res://Scenes/ui/intent_ui.tscn" id="5_y8yvo"]
 [ext_resource type="PackedScene" uid="uid://b1y30281dtnc" path="res://Scenes/status_handler/status_handler.tscn" id="6_upoaa"]
+[ext_resource type="PackedScene" uid="uid://dku3nwtr6lhw8" path="res://Scenes/modifier_handler/modifier_handler.tscn" id="7_6nm5y"]
+[ext_resource type="PackedScene" uid="uid://cdxviawk4y5di" path="res://Scenes/modifier_handler/modifier.tscn" id="8_cmanh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g1sps"]
 
@@ -39,6 +41,13 @@ offset_top = 23.0
 offset_right = -22.0
 offset_bottom = 23.0
 status_owner = NodePath("..")
+
+[node name="ModifierHandler" parent="." instance=ExtResource("7_6nm5y")]
+
+[node name="DamageDealtModifier" parent="ModifierHandler" instance=ExtResource("8_cmanh")]
+
+[node name="DamageTakenModifier" parent="ModifierHandler" instance=ExtResource("8_cmanh")]
+type = 1
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]

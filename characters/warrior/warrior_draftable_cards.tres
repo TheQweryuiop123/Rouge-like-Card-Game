@@ -42,37 +42,40 @@ tooltip_text = "[center]Deal [color=red]6[/color] damage.[/center]"
 sound = ExtResource("4_i3pt2")
 metadata/_custom_type_script = "uid://cpe31haxbeh13"
 
-[sub_resource type="Resource" id="Resource_wmius"]
+[sub_resource type="Resource" id="Resource_wlxe0"]
 script = ExtResource("6_t4n26")
 id = "warrior_big_slam"
 target = 1
 cost = 2
 capacity = 2
 rarity = 1
+exhausts = true
 icon = ExtResource("5_trexa")
 tooltip_text = "[center]Deal [color=\"ff0000\"]10[/color] damage and apply 2 [color=\"ffdf00\"]Exposed[/color].[/center]"
 sound = ExtResource("7_cb3xr")
 metadata/_custom_type_script = "uid://cpe31haxbeh13"
 
-[sub_resource type="Resource" id="Resource_fw1py"]
+[sub_resource type="Resource" id="Resource_diodg"]
 script = ExtResource("6_t4n26")
 id = "warrior_big_slam"
 target = 1
 cost = 2
 capacity = 2
 rarity = 1
+exhausts = true
 icon = ExtResource("5_trexa")
 tooltip_text = "[center]Deal [color=\"ff0000\"]10[/color] damage and apply 2 [color=\"ffdf00\"]Exposed[/color].[/center]"
 sound = ExtResource("7_cb3xr")
 metadata/_custom_type_script = "uid://cpe31haxbeh13"
 
-[sub_resource type="Resource" id="Resource_e52y7"]
+[sub_resource type="Resource" id="Resource_i3pt2"]
 script = ExtResource("6_t4n26")
 id = "warrior_big_slam"
 target = 1
 cost = 2
 capacity = 2
 rarity = 1
+exhausts = true
 icon = ExtResource("5_trexa")
 tooltip_text = "[center]Deal [color=\"ff0000\"]10[/color] damage and apply 2 [color=\"ffdf00\"]Exposed[/color].[/center]"
 sound = ExtResource("7_cb3xr")
@@ -114,5 +117,5 @@ metadata/_custom_type_script = "uid://cpe31haxbeh13"
 
 [resource]
 script = ExtResource("2_fcyjj")
-cards = Array[ExtResource("1_mw2xb")]([SubResource("Resource_q8gyr"), SubResource("Resource_w0piq"), SubResource("Resource_2eavu"), SubResource("Resource_wmius"), SubResource("Resource_fw1py"), SubResource("Resource_e52y7"), SubResource("Resource_afu21"), SubResource("Resource_5kcux"), SubResource("Resource_yiynd")])
+cards = Array[ExtResource("1_mw2xb")]([SubResource("Resource_q8gyr"), SubResource("Resource_w0piq"), SubResource("Resource_2eavu"), SubResource("Resource_wlxe0"), SubResource("Resource_diodg"), SubResource("Resource_i3pt2"), SubResource("Resource_afu21"), SubResource("Resource_5kcux"), SubResource("Resource_yiynd")])
 metadata/_custom_type_script = "uid://bf4xqdjienqyf"

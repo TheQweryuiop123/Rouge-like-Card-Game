@@ -5,7 +5,7 @@ extends Card
 @export var optional_sound: AudioStream
 
 
-func apply_effects(targets: Array[Node], secondary_targets: Array[Node]) -> void:
+func apply_effects(targets: Array[Node], secondary_targets: Array[Node], modifiers: ModifierHandler) -> void:
 	print (" something happened")
 	print ("Targets: %s" % targets)
 

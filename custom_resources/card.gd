@@ -33,15 +33,16 @@ const RARITY_COLOURS := {
 @export_multiline var alpha_tooltip_text: String
 @export_multiline var beta_tooltip_text: String
 @export_multiline var gamma_tooltip_text: String
+@export var is_alpha_upgraded: bool
+@export var is_beta_upgraded: bool
+@export var is_gamma_upgraded: bool
 
 @export_group("Card Visuals")
 @export var icon: Texture
 @export_multiline var tooltip_text: String
 @export var sound: AudioStream
 
-var is_alpha_upgraded: bool
-var is_beta_upgraded: bool
-var is_gamma_upgraded: bool
+
 
 func is_single_targeted() -> bool:
 	return target == Target.SINGLE_ENEMY or target == Target.SELF_AND_ENEMY
@@ -67,7 +68,7 @@ func _get_targets(targets: Array[Node]) -> Array[Node]:
 			return []
 
 
-func play(targets: Array[Node], char_stats: CharacterStats) -> void:
+func play(targets: Array[Node], char_stats: CharacterStats, modifiers: ModifierHandler) -> void:
 	Events.card_played.emit(self)
 	char_stats.mana -= cost
 	if is_xcost():
@@ -75,42 +76,42 @@ func play(targets: Array[Node], char_stats: CharacterStats) -> void:
 			if is_single_targeted():
 				match target:
 					Target.SINGLE_ENEMY:
-						apply_effects(targets, targets)
+						apply_effects(targets, targets[0].get_tree().get_nodes_in_group("player"), modifiers)
 						char_stats.mana -= cost
 					Target.SELF_AND_ENEMY:
-						apply_effects(targets, targets[0].get_tree().get_nodes_in_group("player"))
+						apply_effects(targets, targets[0].get_tree().get_nodes_in_group("player"), modifiers)
 						char_stats.mana -= cost
 					_:
 						return
 			else:
-				apply_effects(_get_targets(targets), targets)
+				apply_effects(_get_targets(targets), targets[0].get_tree().get_nodes_in_group("player"), modifiers)
 				char_stats.mana -= cost
 				
 	if is_xcost() and is_alpha_upgraded == true:
 		if is_single_targeted():
 			match target:
 				Target.SINGLE_ENEMY:
-					apply_effects(targets, targets)
+					apply_effects(targets, targets[0].get_tree().get_nodes_in_group("player"), modifiers)
 				Target.SELF_AND_ENEMY:
-					apply_effects(targets, targets[0].get_tree().get_nodes_in_group("player"))
+					apply_effects(targets, targets[0].get_tree().get_nodes_in_group("player"), modifiers)
 				_:
 					return
 		else:
-			apply_effects(_get_targets(targets), targets)
+			apply_effects(_get_targets(targets), targets[0].get_tree().get_nodes_in_group("player"), modifiers)
 		
 	if is_single_targeted():
 		match target:
 			Target.SINGLE_ENEMY:
-				apply_effects(targets, targets[0].get_tree().get_nodes_in_group("player"))
+				apply_effects(targets, targets[0].get_tree().get_nodes_in_group("player"), modifiers)
 			Target.SELF_AND_ENEMY:
-				apply_effects(targets, targets[0].get_tree().get_nodes_in_group("player"))
+				apply_effects(targets, targets[0].get_tree().get_nodes_in_group("player"), modifiers)
 			_:
 				return
 	else:
-		apply_effects(_get_targets(targets), targets)
+		apply_effects(_get_targets(targets), targets[0].get_tree().get_nodes_in_group("player"), modifiers)
 
 
-func apply_effects(_targets: Array[Node], _secondtargets: Array[Node]) -> void:
+func apply_effects(_targets: Array[Node], _secondtargets: Array[Node], modifiers: ModifierHandler) -> void:
 	pass
 
 func upgrade_card(upgrade_type: UpgradeType) -> void:
