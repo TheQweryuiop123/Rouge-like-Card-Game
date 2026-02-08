@@ -7,13 +7,10 @@
 [resource]
 script = ExtResource("2_nyk1m")
 id = "warrior_iron_wave"
-type = 0
 target = 4
 cost = 1
 capacity = 1
-rarity = 0
-xcost = false
 icon = ExtResource("1_n07as")
-tooltip_text = "Deal 5 damage, gain 5 block"
+tooltip_text = "Deal %s damage, gain 5 block"
 sound = ExtResource("3_nyk1m")
 metadata/_custom_type_script = "uid://cpe31haxbeh13"

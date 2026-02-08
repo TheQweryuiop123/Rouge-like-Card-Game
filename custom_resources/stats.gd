@@ -4,6 +4,7 @@ extends Resource
 signal stats_changed
 
 @export var max_health := 1
+@export var min_health := 1
 @export var art: Texture
 
 const max_block := 999

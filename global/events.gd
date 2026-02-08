@@ -26,6 +26,7 @@ signal enemy_died(enemy: Enemy)
 #Battle-Related Events
 signal battle_over_screen_requested(text: String, type: BattleOverPanel.Type)
 signal battle_won
+signal status_tooltip_requested(statuses: Array[Status])
 
 #Map-related Events
 signal map_exited(room: Room)

@@ -1,5 +1,11 @@
 extends Card
 
+func get_default_tooltips() -> String:
+	return tooltip_text % block
+	
+func get_updated_tooltips(_player_modifiers: ModifierHandler, _enemy_modifiers: ModifierHandler) -> String:
+	return tooltip_text % block
+
 func apply_effects(targets: Array[Node], secondary_targets: Array[Node], modifiers: ModifierHandler) -> void:
 	var block_effect := BlockEffect.new()
 	block_effect.amount = block

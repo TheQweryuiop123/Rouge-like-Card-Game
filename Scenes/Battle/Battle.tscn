@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://cuoxx6w8wqpkd"]
+[gd_scene load_steps=24 format=3 uid="uid://cuoxx6w8wqpkd"]
 
 [ext_resource type="Texture2D" uid="uid://cp4iq5fd6j8be" path="res://art/background.png" id="1"]
 [ext_resource type="Script" uid="uid://v8chhld5iimj" path="res://Scenes/Battle/battle.gd" id="1_q0gc0"]
@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://dq204i03ymehk" path="res://Scenes/ui/card_pile_opener.tscn" id="17_tx6ec"]
 [ext_resource type="Texture2D" uid="uid://c3dv2ovkqmeo4" path="res://art/discard.png" id="18_jsxpm"]
 [ext_resource type="PackedScene" uid="uid://c7limokoh8gut" path="res://Scenes/ui/card_pile_view.tscn" id="21_odwtk"]
+[ext_resource type="PackedScene" uid="uid://djivi43favu5e" path="res://Scenes/ui/status_view.tscn" id="22_0fd0c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ael4v"]
 size = Vector2(256, 100)
@@ -211,4 +212,10 @@ visible = false
 
 [node name="DiscardPileView" parent="CardPileViews" instance=ExtResource("21_odwtk")]
 unique_name_in_owner = true
+visible = false
+
+[node name="StatusViewLayer" type="CanvasLayer" parent="."]
+layer = 4
+
+[node name="StatusView" parent="StatusViewLayer" instance=ExtResource("22_0fd0c")]
 visible = false

@@ -30,11 +30,13 @@ func show_tooltip(card: Card) -> void:
 	tooltip_card.add_child(new_card)
 	new_card.card = card
 	new_card.tooltip_requested.connect(hide_tooltip.unbind(1))
-	card_description.text = card.tooltip_text
+	card_description.text = card.get_default_tooltips()
+	
 	alpha_upgrade.text = card.alpha_tooltip_text
 	beta_upgrade.text = card.beta_tooltip_text
 	gamma_upgrade.text = card.gamma_tooltip_text
 	upgradecard = card
+	
 	if card.has_beta_upgrade == false:
 		beta_upgrade.hide()
 	if card.has_gamma_upgrade == false:
@@ -56,16 +58,19 @@ func _on_gui_input(event: InputEvent) -> void:
 		hide_tooltip()
 
 func _on_alpha_pressed() -> void:
+	alpha_upgrade.disabled = true
 	upgradecard.upgrade_card(Card.UpgradeType.ALPHA)
 	hide_tooltip()
 	animation_player.play("fade_out")
 
 func _on_beta_pressed() -> void:
+	beta_upgrade.disabled = true
 	upgradecard.upgrade_card(Card.UpgradeType.BETA)
 	hide_tooltip()
 	animation_player.play("fade_out")
 
 func _on_gamma_pressed() -> void:
+	gamma_upgrade.disabled = true
 	upgradecard.upgrade_card(Card.UpgradeType.GAMMA)
 	hide_tooltip()
 	animation_player.play("fade_out")

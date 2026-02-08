@@ -11,6 +11,6 @@ target = 1
 cost = 1
 damage = 6
 icon = ExtResource("1_ungqh")
-tooltip_text = "[center]Deal [color=red]6[/color] damage.[/center]"
+tooltip_text = "[center]Deal [color=red]%s[/color] damage.[/center]"
 sound = ExtResource("3_6uoki")
 metadata/_custom_type_script = "uid://cpe31haxbeh13"

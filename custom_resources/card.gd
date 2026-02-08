@@ -116,3 +116,9 @@ func apply_effects(_targets: Array[Node], _secondtargets: Array[Node], modifiers
 
 func upgrade_card(upgrade_type: UpgradeType) -> void:
 	pass
+
+func get_default_tooltips() -> String:
+	return tooltip_text
+	
+func get_updated_tooltips(_player_modifiers: ModifierHandler, _enemy_modifiers: ModifierHandler) -> String:
+	return tooltip_text

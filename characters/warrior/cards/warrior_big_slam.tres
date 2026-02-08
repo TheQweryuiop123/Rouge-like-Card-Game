@@ -13,6 +13,6 @@ capacity = 2
 rarity = 1
 exhausts = true
 icon = ExtResource("1_odk1c")
-tooltip_text = "[center]Deal [color=\"ff0000\"]10[/color] damage and apply 2 [color=\"ffdf00\"]Exposed[/color].[/center]"
+tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage and apply 2 [color=\"ffdf00\"]Exposed[/color].[/center]"
 sound = ExtResource("3_jtyte")
 metadata/_custom_type_script = "uid://cpe31haxbeh13"

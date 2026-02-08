@@ -26,7 +26,7 @@ target = 1
 cost = 1
 damage = 6
 icon = ExtResource("3_m7ai2")
-tooltip_text = "[center]Deal [color=red]6[/color] damage.[/center]"
+tooltip_text = "[center]Deal [color=red]%s[/color] damage.[/center]"
 sound = ExtResource("5_alsod")
 metadata/_custom_type_script = "uid://cpe31haxbeh13"
 
@@ -37,7 +37,7 @@ target = 1
 cost = 1
 damage = 6
 icon = ExtResource("3_m7ai2")
-tooltip_text = "[center]Deal [color=red]6[/color] damage.[/center]"
+tooltip_text = "[center]Deal [color=red]%s[/color] damage.[/center]"
 sound = ExtResource("5_alsod")
 metadata/_custom_type_script = "uid://cpe31haxbeh13"
 
@@ -65,7 +65,7 @@ damage = 2
 has_alpha_upgrade = true
 alpha_tooltip_text = "+1 damage"
 icon = ExtResource("8_if4vg")
-tooltip_text = "[center]Deal [color=\"ff0000\"]10[/color] damage and apply 2 [color=\"ffdf00\"]Exposed[/color].[/center]"
+tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage and apply 2 [color=\"ffdf00\"]Exposed[/color].[/center]"
 sound = ExtResource("4_f16q7")
 metadata/_custom_type_script = "uid://cpe31haxbeh13"
 
@@ -76,7 +76,7 @@ type = 1
 cost = 1
 block = 5
 icon = ExtResource("9_pt3hb")
-tooltip_text = "[center]Gain [color=\"0044ff\"]5[/color] block. [/center]"
+tooltip_text = "[center]Gain [color=\"0044ff\"]%s[/color] block. [/center]"
 sound = ExtResource("11_mnaar")
 metadata/_custom_type_script = "uid://cpe31haxbeh13"
 
@@ -87,7 +87,7 @@ type = 1
 cost = 1
 block = 5
 icon = ExtResource("9_pt3hb")
-tooltip_text = "[center]Gain [color=\"0044ff\"]5[/color] block. [/center]"
+tooltip_text = "[center]Gain [color=\"0044ff\"]%s[/color] block. [/center]"
 sound = ExtResource("11_mnaar")
 metadata/_custom_type_script = "uid://cpe31haxbeh13"
 
@@ -100,7 +100,7 @@ capacity = 1
 damage = 5
 block = 5
 icon = ExtResource("12_pyrna")
-tooltip_text = "Deal 5 damage, gain 5 block"
+tooltip_text = "Deal %s damage, gain 5 block"
 sound = ExtResource("5_alsod")
 metadata/_custom_type_script = "uid://cpe31haxbeh13"
 
@@ -113,7 +113,7 @@ capacity = 1
 damage = 5
 block = 5
 icon = ExtResource("12_pyrna")
-tooltip_text = "Deal 5 damage, gain 5 block"
+tooltip_text = "Deal %s damage, gain 5 block"
 sound = ExtResource("5_alsod")
 metadata/_custom_type_script = "uid://cpe31haxbeh13"
 
@@ -126,7 +126,7 @@ capacity = 1
 xcost = true
 damage = 2
 icon = ExtResource("2_85nwi")
-tooltip_text = "Deal 2 damage to all enemies X times"
+tooltip_text = "Deal %s damage to all enemies X times"
 sound = ExtResource("4_f16q7")
 metadata/_custom_type_script = "uid://cpe31haxbeh13"
 

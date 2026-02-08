@@ -1,5 +1,16 @@
 extends Card
 
+func get_default_tooltips() -> String:
+	return tooltip_text % damage
+	
+func get_updated_tooltips(_player_modifiers: ModifierHandler, _enemy_modifiers: ModifierHandler) -> String:
+	var modified_dmg := _player_modifiers.get_modified_values(damage, Modifier.Type.DMG_DEALT)
+	
+	if _enemy_modifiers:
+		modified_dmg = _enemy_modifiers.get_modified_values(modified_dmg,Modifier.Type.DMG_TAKEN)
+	
+	return tooltip_text % modified_dmg
+
 func apply_effects(targets: Array[Node], secondary_targets: Array[Node], modifiers: ModifierHandler) -> void:
 	#print(is_alpha_upgraded)
 	var damage_effect := DamageEffect.new()
@@ -15,7 +26,7 @@ func upgrade_card(upgrade_type: UpgradeType) -> void:
 	match upgrade_type:
 		UpgradeType.ALPHA:
 			damage = 8
-			tooltip_text = "[center]Deal [color=red] %s [/color] damage.[/center]" %_get_damage()
+			tooltip_text = "[center]Deal [color=red] %s [/color] damage.[/center]"
 			is_upgraded = true
 			is_alpha_upgraded = true
 		UpgradeType.BETA:

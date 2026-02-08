@@ -13,6 +13,6 @@ capacity = 1
 xcost = true
 has_alpha_upgrade = true
 icon = ExtResource("1_18clh")
-tooltip_text = "Deal 2 damage to all enemies X times"
+tooltip_text = "Deal %s damage to all enemies X times"
 sound = ExtResource("3_65s6r")
 metadata/_custom_type_script = "uid://cpe31haxbeh13"

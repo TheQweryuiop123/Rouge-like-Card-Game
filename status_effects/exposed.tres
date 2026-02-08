@@ -11,5 +11,5 @@ can_expire = true
 duration = 1
 stacks = 1
 icon = ExtResource("1_jjtec")
-tooltip = "Take n% more damage from attacks for y turns"
+tooltip = "Exposed: takes 50%% more damage for %s turns."
 metadata/_custom_type_script = "uid://cpphdhje8u84n"

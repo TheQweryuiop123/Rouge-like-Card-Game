@@ -7,13 +7,10 @@
 [resource]
 script = ExtResource("1_osobq")
 id = "warrior_slash"
-type = 0
 target = 2
 cost = 2
 capacity = 1
-rarity = 0
-xcost = false
 icon = ExtResource("1_x22fl")
-tooltip_text = "[center]Deal [color=\"ff0000\"]4[/color] damage to all enemies.[/center]"
+tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage to all enemies.[/center]"
 sound = ExtResource("3_eofgd")
 metadata/_custom_type_script = "uid://cpe31haxbeh13"
