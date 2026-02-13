@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Relic" load_steps=2 format=3 uid="uid://nxnes10fbilu"]
+
+[ext_resource type="Script" uid="uid://buinpah65ofo3" path="res://custom_resources/relic.gd" id="1_1dm6n"]
+
+[resource]
+script = ExtResource("1_1dm6n")
+relic_name = "Reinforced Armour"
+id = "plated_armour"
+type = 2
+character_type = 2
+tooltip = "[color=\"Yellow\"]Reinforced Armour[/color] 
+At the end of turn, gain 3 block."
+metadata/_custom_type_script = "uid://buinpah65ofo3"
