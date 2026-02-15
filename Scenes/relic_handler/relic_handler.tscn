@@ -1,5 +1,6 @@
-[gd_scene load_steps=5 format=3 uid="uid://bo5j073atiqi"]
+[gd_scene load_steps=6 format=3 uid="uid://bo5j073atiqi"]
 
+[ext_resource type="Script" uid="uid://bs3shb0ksn0ol" path="res://Scenes/relic_handler/relic_handler.gd" id="1_4j03n"]
 [ext_resource type="PackedScene" uid="uid://d4lwfqqvnkjr" path="res://Scenes/relic_handler/relic_ui.tscn" id="1_l01rp"]
 [ext_resource type="Texture2D" uid="uid://ob81vdbsg2jo" path="res://art/arrow_small.png" id="1_tima8"]
 [ext_resource type="Texture2D" uid="uid://cx4l2ko282ud7" path="res://art/arrow_small_disabled.png" id="2_xmoyb"]
@@ -8,6 +9,7 @@
 [node name="RelicHandler" type="HBoxContainer"]
 offset_right = 120.0
 offset_bottom = 16.0
+script = ExtResource("1_4j03n")
 
 [node name="LeftButton" type="TextureButton" parent="."]
 unique_name_in_owner = true
