@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="Relic" load_steps=2 format=3 uid="uid://brjbnkj3hhnnc"]
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://brjbnkj3hhnnc"]
 
-[ext_resource type="Script" uid="uid://buinpah65ofo3" path="res://custom_resources/relic.gd" id="1_efpid"]
+[ext_resource type="Script" uid="uid://bmq2e0dc3s84c" path="res://relics/mana_potion.gd" id="1_efpid"]
 
 [resource]
 script = ExtResource("1_efpid")

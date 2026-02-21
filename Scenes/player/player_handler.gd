@@ -1,3 +1,11 @@
+# Player turn order:
+#Start of turn relics
+#start of turn statuses
+#draw hand
+#end turn
+#end of turn relics
+#end of turn statuses
+#discard hand
 class_name PlayerHandler
 extends Node
 
@@ -7,6 +15,7 @@ const MAX_HAND_SIZE := 7
 
 @export var player: Player
 @export var hand: Hand
+@export var relics: RelicHandler
 
 var character: CharacterStats
 var can_draw: bool
@@ -20,8 +29,9 @@ func start_battle(char_stats: CharacterStats) -> void:
 	character.draw_pile = character.deck.duplicate(true)
 	character.draw_pile.shuffle()
 	character.discard = CardPile.new()
-	#TODO make an exhaust pile (not sure if we need a visual for it)
+	#TODO make an exhaust pile (not sure if need a visual for it)
 	can_draw = true
+	relics.relics_activated.connect(_on_relics_activated)
 	player.status_handler.statuses_applied.connect(_on_statuses_applied)
 	start_turn()
 
@@ -29,12 +39,12 @@ func start_battle(char_stats: CharacterStats) -> void:
 func start_turn() -> void:
 	character.block = 0
 	character.reset_mana()
-	player.status_handler.apply_statuses_by_type(Status.Type.START_OF_TURN)
+	relics.activate_relics_by_type(Relic.Type.START_OF_TURN)
 
 
 func end_turn() -> void:
 	hand.disable_hand()
-	player.status_handler.apply_statuses_by_type(Status.Type.END_OF_TURN)
+	relics.activate_relics_by_type(Relic.Type.END_OF_TURN)
 
 
 
@@ -105,3 +115,11 @@ func _on_statuses_applied(type: Status.Type) -> void:
 			draw_cards(character.cards_per_turn)
 		Status.Type.END_OF_TURN:
 			discard_cards()	
+
+
+func _on_relics_activated(type: Relic.Type) -> void:
+	match type:
+		Relic.Type.START_OF_TURN:
+			player.status_handler.apply_statuses_by_type(Status.Type.START_OF_TURN)
+		Relic.Type.END_OF_TURN:
+			player.status_handler.apply_statuses_by_type(Status.Type.END_OF_TURN)

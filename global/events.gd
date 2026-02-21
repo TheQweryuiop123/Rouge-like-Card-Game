@@ -44,3 +44,6 @@ signal reward_deferred
 
 #Treasure-related Events
 signal treasure_room_exited
+
+#Relic-related Events
+signal relic_tooltip_requested(relic: Relic)

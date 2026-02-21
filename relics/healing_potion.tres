@@ -1,10 +1,10 @@
-[gd_resource type="Resource" script_class="Relic" load_steps=3 format=3 uid="uid://du2jb4ywqgy8h"]
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://du2jb4ywqgy8h"]
 
-[ext_resource type="Script" uid="uid://buinpah65ofo3" path="res://custom_resources/relic.gd" id="1_65tca"]
 [ext_resource type="Texture2D" uid="uid://boklhiqs1414d" path="res://art/tile_0115.png" id="1_ifyi4"]
+[ext_resource type="Script" uid="uid://do7shfvm3471q" path="res://relics/healing_potion.gd" id="2_ifyi4"]
 
 [resource]
-script = ExtResource("1_65tca")
+script = ExtResource("2_ifyi4")
 relic_name = "Healing Potion"
 id = "healing_potion"
 type = 3

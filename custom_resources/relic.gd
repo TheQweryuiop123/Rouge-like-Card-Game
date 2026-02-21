@@ -18,7 +18,7 @@ func initialize_relic(_owner: RelicUI) -> void:
 	pass
 
 
-func activate_relic(_ownder: RelicUI) -> void:
+func activate_relic(_owner: RelicUI) -> void:
 	pass
 
 

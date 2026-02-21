@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="Relic" load_steps=2 format=3 uid="uid://nxnes10fbilu"]
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://nxnes10fbilu"]
 
-[ext_resource type="Script" uid="uid://buinpah65ofo3" path="res://custom_resources/relic.gd" id="1_1dm6n"]
+[ext_resource type="Script" uid="uid://c45fydjyef3i6" path="res://relics/reinforced_amour.gd" id="1_1dm6n"]
 
 [resource]
 script = ExtResource("1_1dm6n")

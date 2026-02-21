@@ -16,6 +16,8 @@ const TREASURE_SCENE := preload("res://Scenes/treasureroom/treasureroom.tscn")
 @onready var deck_view: CardPileView = %DeckView
 @onready var health_ui: HealthUI = %HealthUI
 @onready var relic_handler: RelicHandler = %RelicHandler
+@onready var relic_tooltip: RelicTooltip = %RelicTooltip
+
 
 @onready var battle_button: Button = %BattleButton
 @onready var campfire_button: Button = %CampfireButton
@@ -93,7 +95,9 @@ func _setup_top_bar():
 	deck_view.card_pile = character.deck
 	capacity_ui.run_stats = stats
 	deck_button.pressed.connect(_open_deck)
+	
 	relic_handler.add_relic(character.starting_relic)
+	Events.relic_tooltip_requested.connect(relic_tooltip.show_tooltip)
 	
 func _open_deck() -> void:
 	deck_view.show_current_view("Deck")
