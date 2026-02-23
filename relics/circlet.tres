@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://81x10no3bq48"]
+
+[ext_resource type="Texture2D" uid="uid://cgopx2ponr1qi" path="res://art/tile_0121.png" id="1_plblq"]
+[ext_resource type="Script" uid="uid://207iex00o7tj" path="res://relics/circlet.gd" id="2_y83wh"]
+
+[resource]
+script = ExtResource("2_y83wh")
+relic_name = "Circlet"
+id = "circlet"
+type = 4
+icon = ExtResource("1_plblq")
+tooltip = "You ran out of relics! Congratulations, you get nothing!"
+metadata/_custom_type_script = "uid://buinpah65ofo3"

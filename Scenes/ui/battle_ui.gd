@@ -50,13 +50,13 @@ func _draw_button() -> void:
 	GlobalVars.draw_is_open = true
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("A") and not GlobalVars.deck_is_open and not GlobalVars.discard_is_open and not GlobalVars.draw_is_open:
+	if event.is_action_pressed("A") and not GlobalVars.deck_is_open and not GlobalVars.discard_is_open and not GlobalVars.draw_is_open and not GlobalVars.relic_is_open:
 		GlobalVars.draw_is_open = true
 		draw_pile_view.show_current_view("Draw Pile", true)
 	elif event.is_action_pressed("A") and GlobalVars.draw_is_open:
 		GlobalVars.draw_is_open = false
 		draw_pile_view.hide()
-	elif event.is_action_pressed("S") and not GlobalVars.deck_is_open and not GlobalVars.discard_is_open and not GlobalVars.draw_is_open:
+	elif event.is_action_pressed("S") and not GlobalVars.deck_is_open and not GlobalVars.discard_is_open and not GlobalVars.draw_is_open and not GlobalVars.relic_is_open:
 		GlobalVars.discard_is_open = true
 		disard_pile_view.show_current_view("Discard Pile")
 	elif event.is_action_pressed("S") and GlobalVars.discard_is_open:

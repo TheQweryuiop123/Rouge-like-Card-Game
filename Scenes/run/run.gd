@@ -140,7 +140,7 @@ func _on_map_exited(room: Room) -> void:
 			print("uh-oh")
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("D") and not GlobalVars.deck_is_open and not GlobalVars.discard_is_open and not GlobalVars.draw_is_open:
+	if event.is_action_pressed("D") and not GlobalVars.deck_is_open and not GlobalVars.discard_is_open and not GlobalVars.draw_is_open and not GlobalVars.relic_is_open:
 		GlobalVars.deck_is_open = true
 		deck_view.show_current_view("Deck")
 	elif event.is_action_pressed("D") and GlobalVars.deck_is_open:
