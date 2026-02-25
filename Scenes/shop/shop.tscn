@@ -1,6 +1,61 @@
-[gd_scene load_steps=2 format=3 uid="uid://ev71sqtts73o"]
+[gd_scene load_steps=11 format=3 uid="uid://ev71sqtts73o"]
 
 [ext_resource type="Script" uid="uid://cd0x6aue0hd4k" path="res://Scenes/shop/shop.gd" id="1_jarpk"]
+[ext_resource type="Texture2D" uid="uid://bj3im6egs4wxx" path="res://art/tile_0086.png" id="2_w65ec"]
+[ext_resource type="Texture2D" uid="uid://csqm5eefaxch0" path="res://art/shopkeeper_blink.png" id="3_usl5o"]
+[ext_resource type="PackedScene" uid="uid://dvlk1hxa858wm" path="res://Scenes/shop/shop_card.tscn" id="4_gcthl"]
+
+[sub_resource type="Gradient" id="Gradient_n7k1h"]
+offsets = PackedFloat32Array(0, 0.023255814, 0.81860465)
+colors = PackedColorArray(0.015649796, 0.00877337, 0.008062016, 1, 0, 0, 0, 1, 0.25882354, 0.14509805, 0.13333334, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jarpk"]
+gradient = SubResource("Gradient_n7k1h")
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 8
+
+[sub_resource type="Animation" id="Animation_w65ec"]
+resource_name = "blink"
+length = 0.15
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shopkeep:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("3_usl5o"), ExtResource("2_w65ec")]
+}
+
+[sub_resource type="Animation" id="Animation_gcthl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shopkeep:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_w65ec")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_usl5o"]
+_data = {
+&"RESET": SubResource("Animation_gcthl"),
+&"blink": SubResource("Animation_w65ec")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_usl5o"]
+font_size = 12
 
 [node name="SHOP" type="Control"]
 layout_mode = 3
@@ -12,38 +67,94 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_jarpk")
 
-[node name="ColorRect" type="ColorRect" parent="."]
-layout_mode = 1
+[node name="BackgroundLayer" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="TextureRect" type="TextureRect" parent="BackgroundLayer"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
-color = Color(0.154002, 0.0423685, 0.000926691, 1)
+texture = SubResource("GradientTexture2D_jarpk")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
-layout_mode = 1
+[node name="DecorationLayer" type="CanvasLayer" parent="."]
+
+[node name="Shopkeep" type="TextureRect" parent="DecorationLayer"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = -86.0
+offset_right = 83.0
+offset_bottom = -6.0
+grow_vertical = 0
+texture = ExtResource("2_w65ec")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShopkeepAnimation" type="AnimationPlayer" parent="DecorationLayer"]
+unique_name_in_owner = true
+libraries = {
+&"": SubResource("AnimationLibrary_usl5o")
+}
+
+[node name="BlinkTimer" type="Timer" parent="DecorationLayer"]
+unique_name_in_owner = true
+one_shot = true
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="Title" type="Label" parent="UILayer"]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = 22.0
+offset_top = -59.0
+offset_right = 62.0
+offset_bottom = -47.0
 grow_horizontal = 2
 grow_vertical = 2
+text = "Shop"
+label_settings = SubResource("LabelSettings_usl5o")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Label" type="Label" parent="VBoxContainer"]
+[node name="BackButton" type="Button" parent="UILayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -233.0
+offset_top = 31.0
+offset_right = -193.0
+offset_bottom = 45.0
+grow_horizontal = 0
+text = "Leave"
+
+[node name="ShopContents" type="VBoxContainer" parent="UILayer"]
+offset_left = 91.0
+offset_top = 34.0
+offset_right = 301.0
+offset_bottom = 95.0
+theme_override_constants/separation = 5
+
+[node name="Cards" type="HBoxContainer" parent="UILayer/ShopContents"]
+unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 4
-text = "SHOP"
+theme_override_constants/separation = 9
 
-[node name="Button" type="Button" parent="VBoxContainer"]
-custom_minimum_size = Vector2(0, 13)
+[node name="ShopCard" parent="UILayer/ShopContents/Cards" instance=ExtResource("4_gcthl")]
 layout_mode = 2
-text = "GO BACK"
 
-[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
+[node name="ShopCard2" parent="UILayer/ShopContents/Cards" instance=ExtResource("4_gcthl")]
+layout_mode = 2
+
+[node name="ShopCard3" parent="UILayer/ShopContents/Cards" instance=ExtResource("4_gcthl")]
+layout_mode = 2
+
+[node name="Relics" type="HBoxContainer" parent="UILayer/ShopContents"]
+unique_name_in_owner = true
+layout_mode = 2

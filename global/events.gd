@@ -33,6 +33,8 @@ signal map_exited(room: Room)
 
 #Shop-related Events
 signal shop_exited
+signal shop_card_bought(card: Card, gold_cost: int)
+signal shop_relic_bought(relic: Relic, gold_cost: int)
 
 #Fire-related Events
 signal campfire_exited
