@@ -15,4 +15,5 @@ exhausts = true
 icon = ExtResource("1_odk1c")
 tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage and apply 2 [color=\"ffdf00\"]Exposed[/color].[/center]"
 sound = ExtResource("3_jtyte")
+price = 150
 metadata/_custom_type_script = "uid://cpe31haxbeh13"

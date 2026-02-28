@@ -42,6 +42,8 @@ const RARITY_COLOURS := {
 @export_multiline var tooltip_text: String
 @export var sound: AudioStream
 
+@export_group("Shop")
+@export var price: int = 100
 
 
 func is_single_targeted() -> bool:

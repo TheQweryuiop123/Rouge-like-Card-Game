@@ -1,9 +1,10 @@
-[gd_scene load_steps=11 format=3 uid="uid://ev71sqtts73o"]
+[gd_scene load_steps=12 format=3 uid="uid://ev71sqtts73o"]
 
 [ext_resource type="Script" uid="uid://cd0x6aue0hd4k" path="res://Scenes/shop/shop.gd" id="1_jarpk"]
 [ext_resource type="Texture2D" uid="uid://bj3im6egs4wxx" path="res://art/tile_0086.png" id="2_w65ec"]
 [ext_resource type="Texture2D" uid="uid://csqm5eefaxch0" path="res://art/shopkeeper_blink.png" id="3_usl5o"]
 [ext_resource type="PackedScene" uid="uid://dvlk1hxa858wm" path="res://Scenes/shop/shop_card.tscn" id="4_gcthl"]
+[ext_resource type="PackedScene" uid="uid://y872m23wdlt5" path="res://Scenes/ui/card_tool_tip_popup.tscn" id="5_6w1mx"]
 
 [sub_resource type="Gradient" id="Gradient_n7k1h"]
 offsets = PackedFloat32Array(0, 0.023255814, 0.81860465)
@@ -15,6 +16,21 @@ fill_from = Vector2(0.5, 0)
 fill_to = Vector2(0.5, 1)
 metadata/_snap_enabled = true
 metadata/_snap_count = 8
+
+[sub_resource type="Animation" id="Animation_gcthl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shopkeep:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_w65ec")]
+}
 
 [sub_resource type="Animation" id="Animation_w65ec"]
 resource_name = "blink"
@@ -31,21 +47,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [ExtResource("3_usl5o"), ExtResource("2_w65ec")]
-}
-
-[sub_resource type="Animation" id="Animation_gcthl"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Shopkeep:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("2_w65ec")]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_usl5o"]
@@ -158,3 +159,9 @@ layout_mode = 2
 [node name="Relics" type="HBoxContainer" parent="UILayer/ShopContents"]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="CardToolTipPopup" parent="UILayer" instance=ExtResource("5_6w1mx")]
+unique_name_in_owner = true
+visible = false
+
+[connection signal="pressed" from="UILayer/BackButton" to="." method="_on_back_button_pressed"]

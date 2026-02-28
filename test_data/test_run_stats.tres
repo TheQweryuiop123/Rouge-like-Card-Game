@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_sh0jr")
-gold = 80
+gold = 50
 metadata/_custom_type_script = "uid://dvw86ruuenfpq"
