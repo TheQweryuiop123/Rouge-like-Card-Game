@@ -13,7 +13,7 @@ func empty() -> bool:
 
 
 
-func get_relic() -> Card:
+func get_relic() -> Relic:
 	if relics.is_empty():
 		return circlet 
 	var relic = relics.pop_front()

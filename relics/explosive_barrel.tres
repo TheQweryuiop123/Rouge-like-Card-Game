@@ -10,4 +10,5 @@ id = "explosive_barrel"
 icon = ExtResource("1_fn0kn")
 tooltip = "[color=\"Yellow\"]Explosive Barrel[/color] 
 At the start of each turn, deal 3 damage to ALL enemies."
+price = 100
 metadata/_custom_type_script = "uid://buinpah65ofo3"

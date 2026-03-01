@@ -4,14 +4,13 @@ extends VBoxContainer
 const CARD_MENU_UI = preload("res://Scenes/ui/card_menu_ui.tscn")
 
 @export var card: Card : set = set_card
-@export var gold_cost: int : set = set_cost
 
 @onready var card_container: CenterContainer = %CardContainer
 @onready var price: HBoxContainer = %Price
 @onready var buy_button: Button = %BuyButton
 @onready var price_label: Label = %PriceLabel
 
-
+var gold_cost: int
 var current_card_ui: CardMenuUI
 
 func _on_buy_button_pressed() -> void:
@@ -46,11 +45,10 @@ func set_card(new_card: Card) -> void:
 	card_container.add_child(new_card_menu_ui)
 	new_card_menu_ui.card = card
 	current_card_ui = new_card_menu_ui
+	set_cost()
 
-func set_cost(new_price: int) -> void: #this needs to be called BEFORE update()
+func set_cost() -> void: #this needs to be called BEFORE update()
 	if not is_node_ready():
 		await ready
-	
-	new_price = randi_range((card.price*0.9), (card.price*1.1))
-	gold_cost = new_price
+	gold_cost = randi_range((card.price*0.9), (card.price*1.1))
 	#price_label.text = str(gold_cost) #a checker line to see if the price updates

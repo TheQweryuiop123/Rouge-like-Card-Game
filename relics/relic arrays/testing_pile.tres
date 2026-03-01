@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Relic_Pile" load_steps=3 format=3 uid="uid://do42tvr11rapt"]
+
+[ext_resource type="Script" uid="uid://buinpah65ofo3" path="res://custom_resources/relic.gd" id="1_y03d5"]
+[ext_resource type="Script" uid="uid://mkmhm7b525v7" path="res://custom_resources/relic_pile.gd" id="2_7ujxc"]
+
+[resource]
+script = ExtResource("2_7ujxc")
+metadata/_custom_type_script = "uid://mkmhm7b525v7"

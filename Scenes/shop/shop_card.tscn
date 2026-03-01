@@ -27,7 +27,6 @@ offset_bottom = 56.0
 theme_override_constants/separation = 2
 script = ExtResource("1_v2hdy")
 card = SubResource("Resource_px8f1")
-gold_cost = 99
 
 [node name="CardContainer" type="CenterContainer" parent="."]
 unique_name_in_owner = true
