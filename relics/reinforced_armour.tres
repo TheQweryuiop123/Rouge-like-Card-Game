@@ -10,4 +10,5 @@ type = 2
 character_type = 2
 tooltip = "[color=\"Yellow\"]Reinforced Armour[/color] 
 At the end of turn, gain 3 block."
+price = 144
 metadata/_custom_type_script = "uid://buinpah65ofo3"

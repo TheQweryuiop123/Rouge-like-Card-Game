@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://ev71sqtts73o"]
+[gd_scene load_steps=17 format=3 uid="uid://ev71sqtts73o"]
 
 [ext_resource type="Script" uid="uid://cd0x6aue0hd4k" path="res://Scenes/shop/shop.gd" id="1_jarpk"]
 [ext_resource type="Resource" uid="uid://cvn5nlqrfw6cl" path="res://characters/warrior/warrior.tres" id="2_kw17w"]
@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://dvlk1hxa858wm" path="res://Scenes/shop/shop_card.tscn" id="4_gcthl"]
 [ext_resource type="PackedScene" uid="uid://y872m23wdlt5" path="res://Scenes/ui/card_tool_tip_popup.tscn" id="5_6w1mx"]
 [ext_resource type="PackedScene" uid="uid://86bqtxud1etn" path="res://Scenes/shop/shop_relic.tscn" id="5_ajxfk"]
+[ext_resource type="PackedScene" uid="uid://dku3nwtr6lhw8" path="res://Scenes/modifier_handler/modifier_handler.tscn" id="9_kwqs4"]
+[ext_resource type="PackedScene" uid="uid://cdxviawk4y5di" path="res://Scenes/modifier_handler/modifier.tscn" id="10_dbcck"]
 
 [sub_resource type="Gradient" id="Gradient_n7k1h"]
 offsets = PackedFloat32Array(0, 0.023255814, 0.81860465)
@@ -178,5 +180,10 @@ layout_mode = 2
 [node name="CardToolTipPopup" parent="UILayer" instance=ExtResource("5_6w1mx")]
 unique_name_in_owner = true
 visible = false
+
+[node name="ModifierHandler" parent="." instance=ExtResource("9_kwqs4")]
+
+[node name="ShopCostModifier" parent="ModifierHandler" instance=ExtResource("10_dbcck")]
+type = 3
 
 [connection signal="pressed" from="UILayer/BackButton" to="." method="_on_back_button_pressed"]

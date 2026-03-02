@@ -12,9 +12,6 @@ const RELIC_UI = preload("res://Scenes/relic_handler/relic_ui.tscn")
 
 var gold_cost: int
 
-func _ready() -> void:
-	update(preload("uid://ch1alqj8lodes"))
-
 func update(run_stats: RunStats) -> void:
 	if not relic_container or not price or not buy_button:
 		return

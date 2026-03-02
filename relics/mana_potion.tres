@@ -9,4 +9,5 @@ id = "mana_potion"
 type = 1
 tooltip = "[color=\"Yellow\"]Mana Potion[/color] 
 At the start of combat, gain 1 mana"
+price = 200
 metadata/_custom_type_script = "uid://buinpah65ofo3"

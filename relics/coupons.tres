@@ -1,12 +1,16 @@
-[gd_resource type="Resource" script_class="Relic" load_steps=2 format=3 uid="uid://d3yix2lbq8b0k"]
+[gd_resource type="Resource" script_class="CouponsRelic" load_steps=3 format=3 uid="uid://d3yix2lbq8b0k"]
 
-[ext_resource type="Script" uid="uid://buinpah65ofo3" path="res://custom_resources/relic.gd" id="1_4vibv"]
+[ext_resource type="Script" uid="uid://1pxxgqr6x7wk" path="res://relics/coupons.gd" id="1_31mc3"]
+[ext_resource type="Texture2D" uid="uid://dtevpkc8tfvol" path="res://art/coupons.png" id="1_usjfh"]
 
 [resource]
-script = ExtResource("1_4vibv")
+script = ExtResource("1_31mc3")
 relic_name = "Coupons"
 id = "coupons"
 type = 4
+location_type = 2
+icon = ExtResource("1_usjfh")
 tooltip = "[color=\"Yellow\"]Coupons[/color] 
 All items in the shop are discounted by 50%."
+price = 150
 metadata/_custom_type_script = "uid://buinpah65ofo3"
