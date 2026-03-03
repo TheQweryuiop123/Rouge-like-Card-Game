@@ -63,3 +63,24 @@ func can_appear_in_shop(character: CharacterStats) -> bool:
 	var char_name := character.character_name.to_lower()
 	
 	return relic_char_name == char_name
+
+
+func can_appear_in_chests(character: CharacterStats) -> bool:
+	if starter_relic:
+		return false
+	if location_type == LocationType.BOSS:
+		return false
+	if location_type == LocationType.EVENT:
+		return false
+	if location_type == LocationType.STARTER: #technically undeeded but is extra precaution
+		return false
+	if location_type == LocationType.SHOP: #technically undeeded but is extra precaution
+		return false
+		
+	if character_type == CharacterType.ALL:
+		return true
+	
+	var relic_char_name: String = CharacterType.keys()[character_type].to_lower()
+	var char_name := character.character_name.to_lower()
+	
+	return relic_char_name == char_name

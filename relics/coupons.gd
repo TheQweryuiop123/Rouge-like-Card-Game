@@ -6,9 +6,9 @@ extends Relic
 var relic_ui: RelicUI
 
 
-func initialize_relic(_owner: RelicUI) -> void:
-	Events.shop_entered.connect(add_shop_modifier.bind(_owner))
-	relic_ui = _owner
+func initialize_relic(owner: RelicUI) -> void:
+	Events.shop_entered.connect(add_shop_modifier)
+	relic_ui = owner
 
 func deactivate_relic(_owner: RelicUI) -> void:
 	Events.shop_entered.disconnect(add_shop_modifier)

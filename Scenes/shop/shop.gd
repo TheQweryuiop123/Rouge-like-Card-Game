@@ -40,6 +40,7 @@ func _input(event: InputEvent) -> void:
 func populate_shop() -> void:
 	_generate_shop_cards()
 	_generate_shop_relics()
+	_update_item_costs()
 
 func _on_back_button_pressed() -> void:
 	Events.shop_exited.emit()

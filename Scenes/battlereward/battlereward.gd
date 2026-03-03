@@ -12,6 +12,7 @@ const CARD_TEXT := "Add New Card"
 
 @export var run_stats: RunStats
 @export var character_stats: CharacterStats
+@export var relic_handler: RelicHandler
 
 @onready var rewards: VBoxContainer = %Rewards
 
@@ -48,6 +49,13 @@ func add_card_reward(to_generate: int = 1) -> void:
 		reward.hide()
 		card_reward.pressed.connect(func(): reward.show())
 		rewards.add_child.call_deferred(card_reward)
+
+func add_relic_reward(relic: Relic) -> void:
+	var relic_reward := REWARD_BUTTON.instantiate() as RewardButton
+	relic_reward.reward_icon = relic.icon
+	relic_reward.reward_text = relic.relic_name
+	relic_reward.pressed.connect(_on_relic_reward_taken.bind(relic, relic_reward))
+	rewards.add_child.call_deferred(relic_reward)
 
 
 func _show_card_rewards(button: RewardButton) -> CardRewards:
@@ -124,6 +132,15 @@ func _on_card_reward_taken(card: Card, button: RewardButton) -> void:
 	var current_capacity = run_stats.capacity
 	run_stats.set_capacity(current_capacity-card.capacity)
 	button.queue_free()
+
+
+func _on_relic_reward_taken(relic: Relic, button: RewardButton) -> void:
+	if not relic or not relic_handler:
+		return
+	
+	relic_handler.add_relic(relic)
+	button.queue_free()
+
 
 func _on_back_button_pressed() -> void:
 	Events.battle_reward_exited.emit()
