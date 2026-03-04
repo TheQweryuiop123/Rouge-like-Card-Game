@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="newstatus" load_steps=3 format=3 uid="uid://cvjw3w7je2b11"]
+
+[ext_resource type="Texture2D" uid="uid://psr6xk3k26oh" path="res://art/tile_0114.png" id="1_0de6j"]
+[ext_resource type="Script" uid="uid://chb5inu6gnn3f" path="res://status_effects/venom.gd" id="2_8pie7"]
+
+[resource]
+script = ExtResource("2_8pie7")
+id = "venom"
+stack_type = 2
+can_expire = true
+duration = 1
+stacks = 1
+icon = ExtResource("1_0de6j")
+tooltip = "Deals 1 damage for each stack at the start of turn"
+metadata/_custom_type_script = "uid://cpphdhje8u84n"

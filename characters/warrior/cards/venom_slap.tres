@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://babayciviyenk"]
+
+[ext_resource type="Texture2D" uid="uid://dojlh80rte165" path="res://art/tile_0107.png" id="1_xsebg"]
+[ext_resource type="Script" uid="uid://u4bqyutt7ve2" path="res://characters/warrior/cards/venom_slap.gd" id="2_6gjpj"]
+
+[resource]
+script = ExtResource("2_6gjpj")
+target = 1
+cost = 1
+capacity = 1
+rarity = 1
+damage = 4
+has_alpha_upgrade = true
+has_beta_upgrade = true
+icon = ExtResource("1_xsebg")
+tooltip_text = "[center]Deal [color=red]%s[/color] damage and apply 4 venom.[/center]"
+metadata/_custom_type_script = "uid://cpe31haxbeh13"
