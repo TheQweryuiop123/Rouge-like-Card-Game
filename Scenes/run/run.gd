@@ -45,6 +45,9 @@ func _ready() -> void:
 
 func _start_run() -> void:
 	stats = RunStats.new()
+	character.deck = character.starting_deck.duplicate(true)
+	character.draw_pile = CardPile.new()
+	character.discard = CardPile.new()
 	
 	_setup_event_connections()
 	_setup_top_bar()
