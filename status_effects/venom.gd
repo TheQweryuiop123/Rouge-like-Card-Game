@@ -11,8 +11,6 @@ func get_tooltip() -> String:
 	return tooltip % duration
 
 func apply_status(_target: Node) -> void:
-	print("applied stronk")
-	
 	var damage_effect := DamageEffect.new()
 	damage_effect.amount = duration
 	damage_effect.reciever_modifier_type = Modifier.Type.NO_MODIFIER

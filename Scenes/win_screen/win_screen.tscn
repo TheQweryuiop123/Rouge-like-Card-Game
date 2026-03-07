@@ -1,0 +1,83 @@
+[gd_scene load_steps=6 format=3 uid="uid://hd0fh8s7yjuq"]
+
+[ext_resource type="Script" uid="uid://cksccqbo7g1bs" path="res://Scenes/win_screen/win_screen.gd" id="1_isdnv"]
+[ext_resource type="Texture2D" uid="uid://cpydvk8mq66o5" path="res://art/tile_0087.png" id="3_d70ny"]
+
+[sub_resource type="Gradient" id="Gradient_ll7s5"]
+offsets = PackedFloat32Array(0, 0.987013)
+colors = PackedColorArray(0.2, 0.117647, 0.0509804, 1, 0.054902, 0, 0.0588235, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7b74l"]
+gradient = SubResource("Gradient_ll7s5")
+width = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_4gndm"]
+line_spacing = 6.0
+font_size = 12
+shadow_size = 4
+shadow_color = Color(0.596078, 0.415686, 0.376471, 0.431373)
+
+[node name="WinScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_isdnv")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_7b74l")
+
+[node name="CharacterPortrait" type="TextureRect" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -78.0
+offset_right = 68.0
+offset_bottom = -18.0
+grow_vertical = 0
+texture = ExtResource("3_d70ny")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Vboxcontainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -85.0
+offset_top = -23.0
+offset_right = 85.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Message" type="Label" parent="Vboxcontainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "The Warrior has won!!"
+label_settings = SubResource("LabelSettings_4gndm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenuBottom" type="Button" parent="Vboxcontainer"]
+custom_minimum_size = Vector2(60, 14)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Main Menu"
+
+[connection signal="pressed" from="Vboxcontainer/MainMenuBottom" to="." method="_on_main_menu_bottom_pressed"]

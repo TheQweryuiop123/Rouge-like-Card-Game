@@ -6,6 +6,7 @@ const BATTLE_REWARD_SCENE := preload("res://Scenes/battlereward/battlereward.tsc
 const CAMPFIRE_SCENE := preload("res://Scenes/campfire/campfire.tscn")
 const SHOP_SCENE := preload("res://Scenes/shop/shop.tscn")
 const TREASURE_SCENE := preload("res://Scenes/treasureroom/treasureroom.tscn")
+const WIN_SCREEN_SCENE := preload("res://Scenes/win_screen/win_screen.tscn")
 
 @export var run_startup: RunStartup
 
@@ -99,6 +100,19 @@ func _setup_top_bar():
 	relic_handler.add_relic(character.starting_relic)
 	Events.relic_tooltip_requested.connect(relic_tooltip.show_tooltip)
 	
+	
+func _show_regular_battle_rewards() -> void:
+	var reward_scene := _change_view(BATTLE_REWARD_SCENE) as BattleReward
+	reward_scene.run_stats = stats
+	reward_scene.character_stats = character
+
+	reward_scene.add_gold_reward(map.last_room.battle_stats.roll_gold_reward())
+	reward_scene.add_card_reward()
+
+func _show_boss_battle_rewards() -> void:
+	pass
+
+
 func _open_deck() -> void:
 	deck_view.show_current_view("Deck")
 	GlobalVars.deck_is_open = true
@@ -138,12 +152,12 @@ func _on_shop_entered() -> void:
 
 
 func _on_battle_won() -> void:
-	var reward_scene := _change_view(BATTLE_REWARD_SCENE) as BattleReward
-	reward_scene.run_stats = stats
-	reward_scene.character_stats = character
+	if map.current_height == MapGenerator.FLOORS:
+		var win_screen := _change_view(WIN_SCREEN_SCENE) as WinScreen
+		win_screen.character = character
+	else:
+		_show_regular_battle_rewards()
 
-	reward_scene.add_gold_reward(map.last_room.battle_stats.roll_gold_reward())
-	reward_scene.add_card_reward()
 
 func _on_map_exited(room: Room) -> void:
 	match room.type:

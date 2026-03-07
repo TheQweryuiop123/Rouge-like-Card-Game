@@ -1,7 +1,7 @@
 class_name BattleStats
 extends Resource
 
-@export_range(0,2) var battle_tier: int #TODO update to include elites as the new 2 and boss as 3
+@export_range(0,3) var battle_tier: int #TODO update to include elites as the new 2 and boss as 3
 @export_range(0.0,10.0) var weight: float
 @export var gold_reward_min: int
 @export var gold_reward_max: int
