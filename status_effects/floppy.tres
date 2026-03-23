@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FloppyStatus" load_steps=3 format=3 uid="uid://bs15kp4ctr6ph"]
+
+[ext_resource type="Texture2D" uid="uid://pgj8vfpj6tc5" path="res://art/tile_0130.png" id="1_wl7yp"]
+[ext_resource type="Script" uid="uid://bahbw7ycqgt6i" path="res://status_effects/floppy.gd" id="2_wl7yp"]
+
+[resource]
+script = ExtResource("2_wl7yp")
+id = "floppy"
+type = 1
+stack_type = 2
+can_expire = true
+duration = 1
+stacks = 1
+icon = ExtResource("1_wl7yp")
+tooltip = "Floppy: Attacks deal 50%% less damage for %s turns."
+metadata/_custom_type_script = "uid://cpphdhje8u84n"

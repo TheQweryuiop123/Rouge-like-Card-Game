@@ -45,6 +45,7 @@ func _ready() -> void:
 
 func _start_run() -> void:
 	stats = RunStats.new()
+	#these lines are to hopefuly force a reset on the characters deck, might need a better solve later
 	character.deck = character.starting_deck.duplicate(true)
 	character.draw_pile = CardPile.new()
 	character.discard = CardPile.new()
