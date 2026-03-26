@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://c5j7bp2merm8o"]
+
+[ext_resource type="Texture2D" uid="uid://bp46mwd6u0h28" path="res://art/draw.png" id="1_55tlb"]
+[ext_resource type="Script" uid="uid://bvxjc02kg2jxk" path="res://relics/puzzling_box.gd" id="2_i800u"]
+
+[resource]
+script = ExtResource("2_i800u")
+relic_name = "Puzzling Box"
+id = "puzzling_box"
+type = 4
+icon = ExtResource("1_55tlb")
+tooltip = "[color=\"Yellow\"]Puzzling Box[/color] 
+Draw +1 card each turn, cards have a random cost"
+metadata/_custom_type_script = "uid://buinpah65ofo3"

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Relic_Pile" load_steps=8 format=3 uid="uid://dl144v3y2o4nr"]
+[gd_resource type="Resource" script_class="Relic_Pile" load_steps=10 format=3 uid="uid://dl144v3y2o4nr"]
 
 [ext_resource type="Script" uid="uid://buinpah65ofo3" path="res://custom_resources/relic.gd" id="1_fbwnm"]
 [ext_resource type="Resource" uid="uid://d3yix2lbq8b0k" path="res://relics/coupons.tres" id="2_ul7kd"]
@@ -7,7 +7,9 @@
 [ext_resource type="Resource" uid="uid://nxnes10fbilu" path="res://relics/reinforced_armour.tres" id="5_e33h7"]
 [ext_resource type="Script" uid="uid://mkmhm7b525v7" path="res://custom_resources/relic_pile.gd" id="6_luyjh"]
 [ext_resource type="Resource" uid="uid://b4hs47yukisnr" path="res://relics/muscle_ring.tres" id="6_ul7kd"]
+[ext_resource type="Resource" uid="uid://c4o0a5h3mmunk" path="res://relics/adaptive_helmet.tres" id="7_yxeka"]
+[ext_resource type="Resource" uid="uid://c5j7bp2merm8o" path="res://relics/puzzling_box.tres" id="8_e3dgy"]
 
 [resource]
 script = ExtResource("6_luyjh")
-relics = Array[ExtResource("1_fbwnm")]([ExtResource("2_ul7kd"), ExtResource("3_yxeka"), ExtResource("4_e3dgy"), ExtResource("5_e33h7"), ExtResource("6_ul7kd")])
+relics = Array[ExtResource("1_fbwnm")]([ExtResource("2_ul7kd"), ExtResource("3_yxeka"), ExtResource("4_e3dgy"), ExtResource("5_e33h7"), ExtResource("6_ul7kd"), ExtResource("7_yxeka"), ExtResource("8_e3dgy")])

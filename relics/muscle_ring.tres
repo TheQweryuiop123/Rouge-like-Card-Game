@@ -12,4 +12,5 @@ character_type = 2
 icon = ExtResource("1_7xwaa")
 tooltip = "[color=\"Yellow\"]Muscle Ring[/color] 
 At the start of combat, gain 2 muscle"
+price = 170
 metadata/_custom_type_script = "uid://buinpah65ofo3"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://c4o0a5h3mmunk"]
+
+[ext_resource type="Texture2D" uid="uid://dl3a87y1bxtt8" path="res://art/tile_0096.png" id="1_c1b4b"]
+[ext_resource type="Script" uid="uid://d3g7vjefjq8kr" path="res://relics/adaptive_helmet.gd" id="2_vmkh4"]
+
+[resource]
+script = ExtResource("2_vmkh4")
+relic_name = "Adaptive Helmet"
+id = "adaptive_helmet"
+type = 2
+icon = ExtResource("1_c1b4b")
+tooltip = "[color=\"Yellow\"]Adaptive Helmet[/color] 
+At the end of your turn if you have no block, gain 7. If you DO have block, gain 3"
+price = 200
+metadata/_custom_type_script = "uid://buinpah65ofo3"
