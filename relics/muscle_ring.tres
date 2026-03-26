@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://b4hs47yukisnr"]
+
+[ext_resource type="Texture2D" uid="uid://ggsefivfgo86" path="res://art/muscle.png" id="1_7xwaa"]
+[ext_resource type="Script" uid="uid://bhsshtcunqqeg" path="res://relics/muscle_ring.gd" id="2_mjg16"]
+
+[resource]
+script = ExtResource("2_mjg16")
+relic_name = "Muscle Ring"
+id = "muscle_ring"
+type = 1
+character_type = 2
+icon = ExtResource("1_7xwaa")
+tooltip = "[color=\"Yellow\"]Muscle Ring[/color] 
+At the start of combat, gain 2 muscle"
+metadata/_custom_type_script = "uid://buinpah65ofo3"
