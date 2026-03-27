@@ -10,6 +10,7 @@ extends Node2D
 @onready var player_handler: PlayerHandler = $PlayerHandler as PlayerHandler
 @onready var enemy_handler: EnemyHandler = $EnemyHandler as EnemyHandler
 @onready var player: Player = $Player as Player
+@onready var hero_ability: HeroAbility = %HeroAbility
 
 
 func _ready() -> void:
@@ -21,6 +22,7 @@ func _ready() -> void:
 	Events.player_turn_ended.connect(player_handler.end_turn)
 	Events.player_hand_discarded.connect(enemy_handler.start_turn)
 	Events.player_died.connect(_on_player_died)
+	hero_ability.character = char_stats
 	
 
 

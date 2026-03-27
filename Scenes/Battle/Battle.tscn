@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://cuoxx6w8wqpkd"]
+[gd_scene load_steps=25 format=3 uid="uid://cuoxx6w8wqpkd"]
 
 [ext_resource type="Texture2D" uid="uid://cp4iq5fd6j8be" path="res://art/background.png" id="1"]
 [ext_resource type="Script" uid="uid://v8chhld5iimj" path="res://Scenes/Battle/battle.gd" id="1_q0gc0"]
@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://c3dv2ovkqmeo4" path="res://art/discard.png" id="18_jsxpm"]
 [ext_resource type="PackedScene" uid="uid://c7limokoh8gut" path="res://Scenes/ui/card_pile_view.tscn" id="21_odwtk"]
 [ext_resource type="PackedScene" uid="uid://djivi43favu5e" path="res://Scenes/ui/status_view.tscn" id="22_0fd0c"]
+[ext_resource type="PackedScene" uid="uid://l1ftt66in4j2" path="res://Scenes/Battle/hero_ability.tscn" id="23_bsx7d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ael4v"]
 size = Vector2(256, 100)
@@ -179,6 +180,18 @@ offset_top = 11.0
 offset_right = 17.0
 offset_bottom = 17.0
 text = "S"
+
+[node name="HeroAbility" parent="BattleUI" instance=ExtResource("23_bsx7d")]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 4.0
+offset_top = 76.0
+offset_right = 19.0
+offset_bottom = 91.0
+grow_horizontal = 1
+grow_vertical = 1
 
 [node name="RedFlash" type="CanvasLayer" parent="."]
 layer = 2
