@@ -10,7 +10,7 @@ const PATHS := 6
 const MONSTER_ROOM_WEIGHT := 10.0
 const SHOP_ROOM_WEIGHT := 2.5
 const CAMPFIRE_ROOM_WEIGHT := 4.0
-const ELITE_ROOM_WEIGHT := 6.0
+const ELITE_ROOM_WEIGHT := 5.0
 const MAX_UNIQUE_POINTS := 4.0
 const MIN_UNIQUE_POINTS := 2.0
 const HORIZONTAL_PATH_CHANCE := 7.0
@@ -20,7 +20,8 @@ const HORIZONTAL_PATH_CHANCE := 7.0
 var random_room_type_weights = {
 	Room.Type.MONSTER: 0.0,
 	Room.Type.CAMPFIRE: 0.0,
-	Room.Type.SHOP: 0.0
+	Room.Type.SHOP: 0.0,
+	Room.Type.ELITE: 0.0
 }
 var random_room_type_total_weight := 0
 var map_data: Array[Array]
@@ -141,14 +142,14 @@ func _setup_boss_room() -> void:
 			current_room.next_rooms.append(boss_room)
 	
 	boss_room.type = Room.Type.BOSS
-	boss_room.battle_stats = battle_stats_pool.get_random_battle_for_tier(2)
+	boss_room.battle_stats = battle_stats_pool.get_random_battle_for_tier(3)
 
 func _setup_random_room_weights() -> void:
 	random_room_type_weights[Room.Type.MONSTER] = MONSTER_ROOM_WEIGHT
 	random_room_type_weights[Room.Type.CAMPFIRE] = MONSTER_ROOM_WEIGHT + CAMPFIRE_ROOM_WEIGHT
 	random_room_type_weights[Room.Type.SHOP] = MONSTER_ROOM_WEIGHT + CAMPFIRE_ROOM_WEIGHT + SHOP_ROOM_WEIGHT
-	random_room_type_total_weight = MONSTER_ROOM_WEIGHT + CAMPFIRE_ROOM_WEIGHT + SHOP_ROOM_WEIGHT
-	#TODO add elites
+	random_room_type_weights[Room.Type.ELITE] = MONSTER_ROOM_WEIGHT + CAMPFIRE_ROOM_WEIGHT + SHOP_ROOM_WEIGHT + ELITE_ROOM_WEIGHT
+	random_room_type_total_weight = MONSTER_ROOM_WEIGHT + CAMPFIRE_ROOM_WEIGHT + SHOP_ROOM_WEIGHT  + ELITE_ROOM_WEIGHT
 	
 func _setup_room_types() -> void:
 	#first floor is always a hallway fight
@@ -176,22 +177,28 @@ func _set_room_randomly(room_to_set: Room) -> void:
 	var consective_campfire := true
 	var consecutive_shop := true
 	var campfire_on_13 := true
-	#TODO: implement elites
+	var consecutive_elite := true
+	var elite_below_4 := true
 	
 	var type_candidate: Room.Type
 	
-	while campfire_below_4 or consective_campfire or consecutive_shop or campfire_on_13:
+	while campfire_below_4 or consecutive_elite or consective_campfire or consecutive_shop or campfire_on_13 or elite_below_4:
 		type_candidate = _get_random_room_by_weight()
 		
 		var is_campfire := type_candidate == Room.Type.CAMPFIRE
 		var has_campfire_parent := _room_has_parent_of_type(room_to_set, Room.Type.CAMPFIRE)
 		var is_shop := type_candidate == Room.Type.SHOP
-		var has_shop_parent :=  _room_has_parent_of_type(room_to_set, Room.Type.SHOP)
+		var has_shop_parent := _room_has_parent_of_type(room_to_set, Room.Type.SHOP)
+		var is_elite := type_candidate == Room.Type.ELITE
+		var has_elite_parent := _room_has_parent_of_type(room_to_set, Room.Type.ELITE)
 		
 		campfire_below_4 = is_campfire and room_to_set.row < 3
 		consective_campfire = is_campfire and has_campfire_parent
 		consecutive_shop = is_shop and has_shop_parent
 		campfire_on_13 = is_campfire and room_to_set.row == 12
+		consecutive_elite = is_elite and has_elite_parent
+		elite_below_4 = is_elite and room_to_set.row < 3
+		
 		
 	room_to_set.type = type_candidate
 	
@@ -200,6 +207,11 @@ func _set_room_randomly(room_to_set: Room) -> void:
 		
 		if room_to_set.row > 2: #TODO maybe change some logic so it can't screw players out of an easy pool combat, possible by ensuring only battles for the first few floors?
 			tier_for_monster_rooms = 1
+			
+		room_to_set.battle_stats = battle_stats_pool.get_random_battle_for_tier(tier_for_monster_rooms)
+	
+	if type_candidate == Room.Type.ELITE:
+		var tier_for_monster_rooms := 2
 			
 		room_to_set.battle_stats = battle_stats_pool.get_random_battle_for_tier(tier_for_monster_rooms)
 
