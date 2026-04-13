@@ -109,9 +109,31 @@ func _show_regular_battle_rewards() -> void:
 	var reward_scene := _change_view(BATTLE_REWARD_SCENE) as BattleReward
 	reward_scene.run_stats = stats
 	reward_scene.character_stats = character
+	reward_scene.relic_handler = relic_handler
 
 	reward_scene.add_gold_reward(map.last_room.battle_stats.roll_gold_reward())
+	if map.last_room.battle_stats.battle_tier == 2:
+		reward_scene.add_relic_reward(_get_relic())
 	reward_scene.add_card_reward()
+
+func _get_relic() -> Relic:
+	if not character:
+		return
+	
+	var relic_to_add
+	
+	var relics = character.draftable_relics.relics.duplicate(true).filter(
+		func(relic: Relic):
+			var can_appear := relic.can_appear_in_chests(character)
+			var already_have_it := relic_handler.has_relic(relic.id)
+			return can_appear and not already_have_it #for the time being, this allows the same relic to be offered more than once, will need to change if that is not desired later
+	)
+	if relics.is_empty():
+		relics.append(character.draftable_relics.circlet)
+	
+	relic_to_add = relics.pick_random()
+	print(relic_to_add)
+	return relic_to_add
 
 func _show_boss_battle_rewards() -> void:
 	pass

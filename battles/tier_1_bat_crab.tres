@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_uvawe")
-battle_tier = 2
+battle_tier = 1
 weight = 2.0
 gold_reward_min = 43
 gold_reward_max = 66

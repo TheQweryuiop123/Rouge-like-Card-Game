@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://m70osfnpax38"]
+
+[ext_resource type="PackedScene" uid="uid://bji1s3he5vr5b" path="res://Scenes/enemy/enemy.tscn" id="1_h4fyk"]
+[ext_resource type="Resource" uid="uid://coah2720wvwa0" path="res://enemies/giga_bat/giga_bat_enemy.tres" id="2_xnsfo"]
+
+[node name="Tier2GigaBat" type="Node2D"]
+
+[node name="Enemy" parent="." instance=ExtResource("1_h4fyk")]
+position = Vector2(177, 65)
+stats = ExtResource("2_xnsfo")

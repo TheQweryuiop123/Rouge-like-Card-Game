@@ -1,0 +1,37 @@
+[gd_scene load_steps=10 format=3 uid="uid://dr2w7bkxhnjii"]
+
+[ext_resource type="Script" uid="uid://bcttluev4d3wm" path="res://Scenes/enemy/enemy_action_picker.gd" id="1_lrswb"]
+[ext_resource type="Script" uid="uid://cxaub377fc4l7" path="res://enemies/giga_bat/giga_bat_attack_action.gd" id="2_w62o3"]
+[ext_resource type="Script" uid="uid://bt6qu3n1rkde2" path="res://enemies/giga_bat/giga_bat_multi_attack_action.gd" id="3_ins2w"]
+[ext_resource type="Texture2D" uid="uid://bxgrktox5it82" path="res://art/tile_0105.png" id="3_u7lie"]
+[ext_resource type="Script" uid="uid://dxds115nogtv4" path="res://custom_resources/intent.gd" id="4_j1rjp"]
+[ext_resource type="AudioStream" uid="uid://de2ryat1pxq6" path="res://art/enemy_attack.ogg" id="5_u7lie"]
+[ext_resource type="Texture2D" uid="uid://c6rme2o6dyaoj" path="res://art/tile_0104.png" id="6_gjs5q"]
+
+[sub_resource type="Resource" id="Resource_gdf4v"]
+script = ExtResource("4_j1rjp")
+base_text = "%s"
+icon = ExtResource("3_u7lie")
+metadata/_custom_type_script = "uid://dxds115nogtv4"
+
+[sub_resource type="Resource" id="Resource_gjs5q"]
+script = ExtResource("4_j1rjp")
+base_text = "4x%s"
+icon = ExtResource("6_gjs5q")
+metadata/_custom_type_script = "uid://dxds115nogtv4"
+
+[node name="Giga_Bat_AI" type="Node"]
+script = ExtResource("1_lrswb")
+
+[node name="Giga_Bat_Attack" type="Node" parent="."]
+script = ExtResource("2_w62o3")
+intent = SubResource("Resource_gdf4v")
+type = 1
+chance_weight = 1
+
+[node name="Giga_Bat_Multi_Attack" type="Node" parent="."]
+script = ExtResource("3_ins2w")
+intent = SubResource("Resource_gjs5q")
+sound = ExtResource("5_u7lie")
+type = 1
+chance_weight = 3
