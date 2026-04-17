@@ -26,12 +26,8 @@ script = ExtResource("1_lrswb")
 [node name="Giga_Bat_Attack" type="Node" parent="."]
 script = ExtResource("2_w62o3")
 intent = SubResource("Resource_gdf4v")
-type = 1
-chance_weight = 1
 
 [node name="Giga_Bat_Multi_Attack" type="Node" parent="."]
 script = ExtResource("3_ins2w")
 intent = SubResource("Resource_gjs5q")
 sound = ExtResource("5_u7lie")
-type = 1
-chance_weight = 3

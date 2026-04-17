@@ -2,6 +2,23 @@ extends EnemyAction
 
 @export var damage := 2
 
+var current_turn := 0
+
+func _ready() -> void:
+	Events.turn_started.connect(_on_turn_started)
+
+func is_performable() -> bool:
+	if not enemy:
+		return false
+	
+	var is_performable = false
+	if (current_turn%2 == 1):
+		is_performable = true
+	if (current_turn == 0):
+		is_performable = true
+	
+	return is_performable
+
 func perform_action() -> void:
 	if not enemy or not target: 
 		return
@@ -44,3 +61,6 @@ func update_intent_text() -> void:
 	var modified_damage := player.modifier_handler.get_modified_values(damage, Modifier.Type.DMG_TAKEN)
 	var final_dmg := enemy.modifier_handler.get_modified_values(modified_damage, Modifier.Type.DMG_DEALT)
 	intent.current_text = intent.base_text % final_dmg
+
+func _on_turn_started() -> void:
+	current_turn += 1
