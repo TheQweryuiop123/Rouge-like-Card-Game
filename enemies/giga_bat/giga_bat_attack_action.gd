@@ -17,6 +17,8 @@ func is_performable() -> bool:
 	var is_performable = false
 	if (current_turn%2 == 0):
 		is_performable = true
+	if (current_turn == 0):
+		is_performable = false
 	
 	return is_performable
 
