@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SpikyStatus" load_steps=3 format=3 uid="uid://b6xpqfcl3u7nd"]
+
+[ext_resource type="Texture2D" uid="uid://ob81vdbsg2jo" path="res://art/arrow_small.png" id="1_p4g33"]
+[ext_resource type="Script" uid="uid://b7o6wabaeg584" path="res://status_effects/spiky.gd" id="2_lgehr"]
+
+[resource]
+script = ExtResource("2_lgehr")
+id = "spiky"
+type = 2
+stack_type = 1
+icon = ExtResource("1_p4g33")
+tooltip = "Deals %s damage when hit"
+metadata/_custom_type_script = "uid://cpphdhje8u84n"

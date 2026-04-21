@@ -103,12 +103,21 @@ func take_damage(damage: int, which_modifier: Modifier.Type) -> void:
 	tween.finished.connect(
 		func():
 			sprite2d.material = null
+			_check_spikes()
 			
 			if stats.health <= 0:
 				Events.enemy_died.emit(self)
 				queue_free()
 	)
 
+func _check_spikes() -> void:
+	if self.status_handler._has_status("spiky"):
+		var player := self.get_tree().get_nodes_in_group("player")
+		var damage_amount := status_handler._get_status("spiky").stacks
+		var damage_effect := DamageEffect.new()
+		damage_effect.amount = 3
+		damage_effect.reciever_modifier_type = Modifier.Type.NO_MODIFIER # this makes the damage unmodifiable
+		damage_effect.execute(player)
 
 func _on_area_entered(_area: Area2D) -> void:
 	arrow.show()
