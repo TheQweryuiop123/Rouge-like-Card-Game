@@ -5,6 +5,7 @@ func apply_effects(targets: Array[Node], secondary_targets: Array[Node], modifie
 	damage_effect.amount = modifiers.get_modified_values(damage, Modifier.Type.DMG_DEALT)
 	damage_effect.sound = sound
 	damage_effect.execute(targets)
+	self.cost = self.cost + 1
 
 func upgrade_card(upgrade_type: UpgradeType) -> void:
 	match upgrade_type:
@@ -27,6 +28,3 @@ func get_updated_tooltips(_player_modifiers: ModifierHandler, _enemy_modifiers: 
 		modified_dmg = _enemy_modifiers.get_modified_values(modified_dmg,Modifier.Type.DMG_TAKEN)
 	
 	return tooltip_text % modified_dmg
-
-func _on_drawn() -> void:
-	self.cost = self.cost + 1

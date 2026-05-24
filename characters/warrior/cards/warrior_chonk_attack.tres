@@ -7,12 +7,11 @@
 script = ExtResource("2_ibsxi")
 id = "warrior_chonk_attack"
 target = 1
-cost = 1
 capacity = 2
 rarity = 1
 damage = 9
 has_alpha_upgrade = true
 has_beta_upgrade = true
 icon = ExtResource("1_pjkn6")
-tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage. Costs 1 more on draw. [/center]"
+tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage. Costs 1 more on play. [/center]"
 metadata/_custom_type_script = "uid://cpe31haxbeh13"
