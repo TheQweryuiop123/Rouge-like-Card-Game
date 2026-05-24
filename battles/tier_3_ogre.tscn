@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bk05y0yav3eo7"]
+
+[ext_resource type="PackedScene" uid="uid://bji1s3he5vr5b" path="res://Scenes/enemy/enemy.tscn" id="1_xh5lq"]
+[ext_resource type="Resource" uid="uid://mmkheelonv6" path="res://enemies/ogre/ogre.tres" id="2_hinyk"]
+
+[node name="tier_3_ogre" type="Node2D"]
+
+[node name="Enemy" parent="." instance=ExtResource("1_xh5lq")]
+position = Vector2(190, 65)
+stats = ExtResource("2_hinyk")

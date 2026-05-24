@@ -206,7 +206,7 @@ func _set_room_randomly(room_to_set: Room) -> void:
 		var tier_for_monster_rooms := 0
 		
 		if room_to_set.row > 2: #TODO maybe change some logic so it can't screw players out of an easy pool combat, possible by ensuring only battles for the first few floors?
-			tier_for_monster_rooms = 1
+			tier_for_monster_rooms = 3
 			
 		room_to_set.battle_stats = battle_stats_pool.get_random_battle_for_tier(tier_for_monster_rooms)
 	

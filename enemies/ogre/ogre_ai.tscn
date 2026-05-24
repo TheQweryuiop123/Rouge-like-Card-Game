@@ -1,0 +1,52 @@
+[gd_scene load_steps=15 format=3 uid="uid://bjnyhev7fjglu"]
+
+[ext_resource type="Script" uid="uid://bcttluev4d3wm" path="res://Scenes/enemy/enemy_action_picker.gd" id="1_ac0qn"]
+[ext_resource type="Script" uid="uid://bhw8tjftuxubi" path="res://enemies/ogre/bash_action.gd" id="2_32h0r"]
+[ext_resource type="Texture2D" uid="uid://c3xstsdstgdd3" path="res://art/attack_negative.png" id="3_x5m65"]
+[ext_resource type="Script" uid="uid://dxds115nogtv4" path="res://custom_resources/intent.gd" id="4_s6kc1"]
+[ext_resource type="AudioStream" uid="uid://b1vpjjmi5cj3n" path="res://art/axe.ogg" id="5_fe34t"]
+[ext_resource type="Script" uid="uid://p4mkukb8evjv" path="res://enemies/ogre/kick_action.gd" id="5_x5m65"]
+[ext_resource type="Script" uid="uid://cfp0p050k35jd" path="res://enemies/ogre/enrage_action.gd" id="6_tmhj1"]
+[ext_resource type="AudioStream" uid="uid://dixklg6g4jnsq" path="res://art/slash.ogg" id="7_s6kc1"]
+[ext_resource type="Texture2D" uid="uid://bfvi02kojsa00" path="res://art/tile_0103.png" id="7_x5m65"]
+[ext_resource type="Texture2D" uid="uid://cn2c1psh561cc" path="res://art/tile_0127.png" id="10_tmhj1"]
+[ext_resource type="AudioStream" uid="uid://fjc8bobb4c42" path="res://art/true_strength.ogg" id="11_4auwt"]
+
+[sub_resource type="Resource" id="Resource_4auwt"]
+script = ExtResource("4_s6kc1")
+base_text = "%s"
+icon = ExtResource("3_x5m65")
+metadata/_custom_type_script = "uid://dxds115nogtv4"
+
+[sub_resource type="Resource" id="Resource_x5m65"]
+script = ExtResource("4_s6kc1")
+base_text = "%s"
+icon = ExtResource("7_x5m65")
+metadata/_custom_type_script = "uid://dxds115nogtv4"
+
+[sub_resource type="Resource" id="Resource_4sv30"]
+script = ExtResource("4_s6kc1")
+icon = ExtResource("10_tmhj1")
+metadata/_custom_type_script = "uid://dxds115nogtv4"
+
+[node name="OgreAI" type="Node"]
+script = ExtResource("1_ac0qn")
+
+[node name="BashAction" type="Node" parent="."]
+script = ExtResource("2_32h0r")
+intent = SubResource("Resource_4auwt")
+sound = ExtResource("5_fe34t")
+type = 1
+chance_weight = 1
+
+[node name="KickAction" type="Node" parent="."]
+script = ExtResource("5_x5m65")
+intent = SubResource("Resource_x5m65")
+sound = ExtResource("7_s6kc1")
+type = 1
+chance_weight = 1
+
+[node name="EnrageAction" type="Node" parent="."]
+script = ExtResource("6_tmhj1")
+intent = SubResource("Resource_4sv30")
+sound = ExtResource("11_4auwt")

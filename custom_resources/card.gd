@@ -124,3 +124,6 @@ func get_default_tooltips() -> String:
 	
 func get_updated_tooltips(_player_modifiers: ModifierHandler, _enemy_modifiers: ModifierHandler) -> String:
 	return tooltip_text
+
+func _on_drawn() -> void:
+	pass

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=4 format=3 uid="uid://mmkheelonv6"]
+
+[ext_resource type="PackedScene" uid="uid://bjnyhev7fjglu" path="res://enemies/ogre/ogre_ai.tscn" id="1_4tpoe"]
+[ext_resource type="Script" uid="uid://b2xgq0wbfbvvb" path="res://custom_resources/enemy_stats.gd" id="1_cexsg"]
+[ext_resource type="Texture2D" uid="uid://bv2wpbh3uv4x3" path="res://art/tile_0109.png" id="2_nygkv"]
+
+[resource]
+script = ExtResource("1_cexsg")
+ai = ExtResource("1_4tpoe")
+max_health = 150
+min_health = 150
+art = ExtResource("2_nygkv")
+metadata/_custom_type_script = "uid://b2xgq0wbfbvvb"

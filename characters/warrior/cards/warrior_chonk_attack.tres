@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://bcg3v4wisyhxg"]
+
+[ext_resource type="Texture2D" uid="uid://ggsefivfgo86" path="res://art/muscle.png" id="1_pjkn6"]
+[ext_resource type="Script" uid="uid://dixalmeaewy27" path="res://characters/warrior/cards/warrior_chonk_attack.gd" id="2_ibsxi"]
+
+[resource]
+script = ExtResource("2_ibsxi")
+id = "warrior_chonk_attack"
+target = 1
+cost = 1
+capacity = 2
+rarity = 1
+damage = 9
+has_alpha_upgrade = true
+has_beta_upgrade = true
+icon = ExtResource("1_pjkn6")
+tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage. Costs 1 more on draw. [/center]"
+metadata/_custom_type_script = "uid://cpe31haxbeh13"

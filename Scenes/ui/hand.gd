@@ -24,6 +24,7 @@ func add_card(card: Card) -> void:
 	Events.card_drawn.emit(new_card_ui)
 	#print(get_child_count())
 	Events.hand_size.emit(get_child_count())
+	new_card_ui.card._on_drawn()
 	#arrange_elements()
 	#print(get_child_count())
 	

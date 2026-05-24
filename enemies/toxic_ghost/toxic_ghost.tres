@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_b5jra")
 ai = ExtResource("1_8rm8b")
-max_health = 40
-min_health = 40
+max_health = 38
+min_health = 42
 art = ExtResource("1_y4evn")
 metadata/_custom_type_script = "uid://b2xgq0wbfbvvb"
