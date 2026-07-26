@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://d27lo2jp2as55"]
+
+[ext_resource type="Script" uid="uid://34bmikjh4ug0" path="res://characters/warrior/cards/warrior_big_bonk.gd" id="1_8dlcn"]
+[ext_resource type="Texture2D" uid="uid://44jbm5bqr4k" path="res://art/tile_0117.png" id="1_kma8x"]
+
+[resource]
+script = ExtResource("1_8dlcn")
+id = "warrior_big_bonk"
+target = 2
+cost = 4
+capacity = 1
+rarity = 1
+damage = 11
+has_alpha_upgrade = true
+has_beta_upgrade = true
+alpha_tooltip_text = "Deal 15 damage"
+beta_tooltip_text = "Cost -1"
+icon = ExtResource("1_kma8x")
+tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage to ALL enemies.[/center]"
+metadata/_custom_type_script = "uid://cpe31haxbeh13"

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CardPile" load_steps=36 format=3 uid="uid://385wn8w3bvsl"]
+[gd_resource type="Resource" script_class="CardPile" load_steps=40 format=3 uid="uid://385wn8w3bvsl"]
 
 [ext_resource type="Script" uid="uid://cpe31haxbeh13" path="res://custom_resources/card.gd" id="1_7axcj"]
 [ext_resource type="Script" uid="uid://bf4xqdjienqyf" path="res://custom_resources/card_pile.gd" id="2_2wma6"]
@@ -21,7 +21,9 @@
 [ext_resource type="Script" uid="uid://u4bqyutt7ve2" path="res://characters/warrior/cards/venom_slap.gd" id="18_0t4d5"]
 [ext_resource type="Texture2D" uid="uid://c1gvqgvgs3xc8" path="res://art/tile_0131.png" id="19_pyrna"]
 [ext_resource type="Script" uid="uid://cp74ejkxkd0cw" path="res://characters/warrior/cards/warrior_wheak.gd" id="20_if4vg"]
-[ext_resource type="Resource" uid="uid://bcg3v4wisyhxg" path="res://characters/warrior/cards/warrior_chonk_attack.tres" id="21_if4vg"]
+[ext_resource type="Texture2D" uid="uid://ggsefivfgo86" path="res://art/muscle.png" id="21_j8p8a"]
+[ext_resource type="Script" uid="uid://34bmikjh4ug0" path="res://characters/warrior/cards/warrior_big_bonk.gd" id="22_6qjmb"]
+[ext_resource type="Script" uid="uid://dixalmeaewy27" path="res://characters/warrior/cards/warrior_chonk_attack.gd" id="22_vamat"]
 
 [sub_resource type="Resource" id="Resource_0t4d5"]
 script = ExtResource("4_g8cso")
@@ -183,8 +185,37 @@ tooltip_text = "Deals %s damage and applies 2 floppy"
 sound = ExtResource("4_f16q7")
 metadata/_custom_type_script = "uid://cpe31haxbeh13"
 
+[sub_resource type="Resource" id="Resource_c4a0e"]
+script = ExtResource("22_vamat")
+id = "warrior_chonk_attack"
+target = 1
+capacity = 2
+rarity = 1
+damage = 9
+has_alpha_upgrade = true
+has_beta_upgrade = true
+icon = ExtResource("21_j8p8a")
+tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage. Costs 1 more on play. [/center]"
+metadata/_custom_type_script = "uid://cpe31haxbeh13"
+
+[sub_resource type="Resource" id="Resource_0vidu"]
+script = ExtResource("22_6qjmb")
+id = "warrior_big_bonk"
+target = 2
+cost = 4
+capacity = 1
+rarity = 1
+damage = 11
+has_alpha_upgrade = true
+has_beta_upgrade = true
+alpha_tooltip_text = "Deal 15 damage"
+beta_tooltip_text = "Cost -1"
+icon = ExtResource("8_if4vg")
+tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage to ALL enemise.[/center]"
+metadata/_custom_type_script = "uid://cpe31haxbeh13"
+
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_2wma6")
-cards = Array[ExtResource("1_7axcj")]([SubResource("Resource_0t4d5"), SubResource("Resource_mnaar"), SubResource("Resource_5wqox"), SubResource("Resource_pyrna"), SubResource("Resource_av5i2"), SubResource("Resource_rt4gq"), SubResource("Resource_pm064"), SubResource("Resource_nu0em"), SubResource("Resource_pt3hb"), SubResource("Resource_if4vg"), SubResource("Resource_6qjmb"), SubResource("Resource_j8p8a"), SubResource("Resource_vamat"), ExtResource("21_if4vg")])
+cards = Array[ExtResource("1_7axcj")]([SubResource("Resource_0t4d5"), SubResource("Resource_mnaar"), SubResource("Resource_5wqox"), SubResource("Resource_pyrna"), SubResource("Resource_av5i2"), SubResource("Resource_rt4gq"), SubResource("Resource_pm064"), SubResource("Resource_nu0em"), SubResource("Resource_pt3hb"), SubResource("Resource_if4vg"), SubResource("Resource_6qjmb"), SubResource("Resource_j8p8a"), SubResource("Resource_vamat"), SubResource("Resource_c4a0e"), SubResource("Resource_0vidu")])
 metadata/_custom_type_script = "uid://bf4xqdjienqyf"
