@@ -62,4 +62,10 @@ func _on_relics_activated(type: Relic.Type) -> void:
 			player_handler.start_battle(char_stats)
 			battle_ui.intialize_card_pile_ui()
 		Relic.Type.END_OF_COMBAT:
+			battle_ui.disard_pile_view.hide()
+			battle_ui.draw_pile_view.hide()
+			Events.close_deck_view.emit()
+			GlobalVars.discard_is_open = false
+			GlobalVars.draw_is_open = false
+			GlobalVars.deck_is_open = false
 			Events.battle_over_screen_requested.emit("Victory!!!", BattleOverPanel.Type.WIN)

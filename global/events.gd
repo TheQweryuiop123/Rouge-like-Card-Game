@@ -51,3 +51,6 @@ signal treasure_room_exited(found_relic: Relic)
 
 #Relic-related Events
 signal relic_tooltip_requested(relic: Relic)
+
+#View-related Events
+signal close_deck_view

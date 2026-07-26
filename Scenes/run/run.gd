@@ -42,6 +42,7 @@ func _ready() -> void:
 			_start_run()
 		RunStartup.Type.CONTINUED_RUN:
 			print("TODO: load the run")
+	Events.close_deck_view.connect(_close_deck_view)
 
 func _start_run() -> void:
 	stats = RunStats.new()
@@ -211,3 +212,6 @@ func _input(event: InputEvent) -> void:
 		deck_view.hide()
 	else: return
 	#TODO make 'm' open and close the map
+
+func _close_deck_view() -> void:
+	deck_view.hide()
