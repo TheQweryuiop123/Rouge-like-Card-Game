@@ -7,7 +7,7 @@
 script = ExtResource("2_mmedi")
 id = "true_strength_form"
 stack_type = 1
-stacks = 1
+stacks = 2
 icon = ExtResource("1_mmedi")
 tooltip = "Gain 2 muscle at the start of each turn"
 metadata/_custom_type_script = "uid://cpphdhje8u84n"
