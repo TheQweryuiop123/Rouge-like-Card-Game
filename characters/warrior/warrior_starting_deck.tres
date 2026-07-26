@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CardPile" load_steps=40 format=3 uid="uid://385wn8w3bvsl"]
+[gd_resource type="Resource" script_class="CardPile" load_steps=43 format=3 uid="uid://385wn8w3bvsl"]
 
 [ext_resource type="Script" uid="uid://cpe31haxbeh13" path="res://custom_resources/card.gd" id="1_7axcj"]
 [ext_resource type="Script" uid="uid://bf4xqdjienqyf" path="res://custom_resources/card_pile.gd" id="2_2wma6"]
@@ -24,6 +24,8 @@
 [ext_resource type="Texture2D" uid="uid://ggsefivfgo86" path="res://art/muscle.png" id="21_j8p8a"]
 [ext_resource type="Script" uid="uid://34bmikjh4ug0" path="res://characters/warrior/cards/warrior_big_bonk.gd" id="22_6qjmb"]
 [ext_resource type="Script" uid="uid://dixalmeaewy27" path="res://characters/warrior/cards/warrior_chonk_attack.gd" id="22_vamat"]
+[ext_resource type="Texture2D" uid="uid://c2xhttrclo1r7" path="res://art/tile_0116.png" id="24_5wqox"]
+[ext_resource type="Script" uid="uid://btx56xgh222n1" path="res://characters/warrior/cards/energy_bar.gd" id="25_0vidu"]
 
 [sub_resource type="Resource" id="Resource_0t4d5"]
 script = ExtResource("4_g8cso")
@@ -214,8 +216,19 @@ icon = ExtResource("8_if4vg")
 tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage to ALL enemise.[/center]"
 metadata/_custom_type_script = "uid://cpe31haxbeh13"
 
+[sub_resource type="Resource" id="Resource_k0py5"]
+script = ExtResource("25_0vidu")
+type = 1
+capacity = 1
+rarity = 1
+exhausts = true
+icon = ExtResource("24_5wqox")
+tooltip_text = "Gain 2 energy. Exhaust"
+price = 150
+metadata/_custom_type_script = "uid://cpe31haxbeh13"
+
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_2wma6")
-cards = Array[ExtResource("1_7axcj")]([SubResource("Resource_0t4d5"), SubResource("Resource_mnaar"), SubResource("Resource_5wqox"), SubResource("Resource_pyrna"), SubResource("Resource_av5i2"), SubResource("Resource_rt4gq"), SubResource("Resource_pm064"), SubResource("Resource_nu0em"), SubResource("Resource_pt3hb"), SubResource("Resource_if4vg"), SubResource("Resource_6qjmb"), SubResource("Resource_j8p8a"), SubResource("Resource_vamat"), SubResource("Resource_c4a0e"), SubResource("Resource_0vidu")])
+cards = Array[ExtResource("1_7axcj")]([SubResource("Resource_0t4d5"), SubResource("Resource_mnaar"), SubResource("Resource_5wqox"), SubResource("Resource_pyrna"), SubResource("Resource_av5i2"), SubResource("Resource_rt4gq"), SubResource("Resource_pm064"), SubResource("Resource_nu0em"), SubResource("Resource_pt3hb"), SubResource("Resource_if4vg"), SubResource("Resource_6qjmb"), SubResource("Resource_j8p8a"), SubResource("Resource_vamat"), SubResource("Resource_c4a0e"), SubResource("Resource_0vidu"), SubResource("Resource_k0py5")])
 metadata/_custom_type_script = "uid://bf4xqdjienqyf"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://cwxtp47hby86g"]
+
+[ext_resource type="Texture2D" uid="uid://c2xhttrclo1r7" path="res://art/tile_0116.png" id="1_1mawi"]
+[ext_resource type="Script" uid="uid://btx56xgh222n1" path="res://characters/warrior/cards/energy_bar.gd" id="2_7ivsf"]
+
+[resource]
+script = ExtResource("2_7ivsf")
+type = 1
+capacity = 1
+rarity = 1
+exhausts = true
+icon = ExtResource("1_1mawi")
+tooltip_text = "Gain 2 energy. Exhaust"
+price = 150
+metadata/_custom_type_script = "uid://cpe31haxbeh13"
