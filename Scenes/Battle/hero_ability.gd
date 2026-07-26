@@ -22,9 +22,9 @@ func _activate_ability() -> void:
 				player_access.discard_cards_no_signal()
 				await get_tree().create_timer(1).timeout
 				player_access.draw_cards_no_signal(3)
-		if character.character_name == str("Assassin"):
+		elif character.character_name == str("Assassin"):
 			pass
-		if character.character_name == str("Wizard"):
+		elif character.character_name == str("Wizard"):
 			pass
 		else:
 			print("not the warrior")
